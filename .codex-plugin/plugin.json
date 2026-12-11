@@ -1,0 +1,21 @@
+{
+  "hooks": "./hooks/hooks.json",
+  "interface": {
+    "displayName": "Agentic Dev Team",
+    "shortDescription": "Agentic engineering workflows",
+    "longDescription": "Reusable Codex engineering, security assessment and authoring workflows with optional native gates.",
+    "developerName": "Workspace upload",
+    "category": "Other",
+    "capabilities": [],
+    "defaultPrompt": null
+  },
+  "name": "agentic-dev-team",
+  "version": "0.8.3",
+  "description": "Reusable Codex engineering, security assessment and authoring workflows with optional native gates.",
+  "author": {
+    "name": "Workspace upload"
+  },
+  "keywords": [],
+  "license": "MIT",
+  "skills": "./skills"
+}

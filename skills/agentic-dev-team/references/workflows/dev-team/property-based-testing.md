@@ -1,0 +1,124 @@
+# Workflow: dev-team:property-based-testing
+
+Source: [plugins/dev-team/skills/property-based-testing/SKILL.md](https://github.com/bdfinst/agentic-dev-team/blob/b60821654a4396b0dc927706d82fde2eebbcb2c4/plugins/dev-team/skills/property-based-testing/SKILL.md). Source SHA-256: `0139d6a834fe3bb052bc7ad2cdb2986ee7276523b1546ba3cdb53047e0ef77a5`.
+
+Read and apply the [Codex runtime contract](../../codex-runtime.md) before this reference. Invoke through `$agentic-dev-team dev-team:property-based-testing [arguments]`. Treat route names as catalogue entries, not shell commands or pretend Skill tools.
+
+Arguments: `<module_path> <function_name>`. Component: `assets/plugins/dev-team`.
+
+Resolve `<PACK>` from the installed gateway's directory. Run packaged helpers through `adt.py run-helper <namespace> <relative-script> -- <args>` so component/project/pack roots and the native subprocess bridge are set. Do not assume environment variables are already exported. Read a helper's `--help` before its first use.
+
+Original resource directory: `assets/plugins/dev-team/skills/property-based-testing/` beneath `<PACK>`. Plain `references/` paths resolve there. Plain component `knowledge/` and `hooks/` paths resolve under `assets/plugins/dev-team/`; resolve a `scripts/` path against the original resource directory first, then the component root, then `assets/upstream/`, using the actual existing file. Fully qualified paths remain explicit.
+
+# Property-Based Testing
+
+Role: worker. This command derives and generates property-based tests
+directly — it does not replace example-based tests, and it does not
+fabricate a weak "doesn't crash" property when no round-trip pair or
+documented invariant can be found.
+
+## Procedure
+
+### Step 1: Detect the target language (reuse project-init — never re-derive)
+
+Run project-init's own stack detection —
+`${ADT_COMPONENT_ROOT}/skills/project-init/SKILL.md` § "Step 1: Detect the
+stack" — over the target project. That section is this repo's canonical,
+single source of truth for stack detection (its own frontmatter says so);
+this skill reuses its result and never re-implements the filesystem-signal
+table (`package.json`/`tsconfig.json` for JS/TS, `pyproject.toml`/
+`requirements*.txt`/`setup.py` for Python, `*.sln`/`*.csproj` for C#,
+`pom.xml`/`build.gradle` for Java) itself.
+
+Reduce that step's result to a single detected-language value:
+
+- Exactly one stack detected → its display name, verbatim as project-init's
+  own stack table spells it (`Python`, `JS/TS`, `C#`, `Java`).
+- Zero or ambiguous signals (project-init's own "ask the user" branch) →
+  no detected language.
+
+### Step 2: Gate on support
+
+Pass the detected language (or nothing, when Step 1 found none) to
+[`scripts/detect_and_dispatch.py`](../../../assets/plugins/dev-team/skills/property-based-testing/scripts/detect_and_dispatch.py):
+
+```bash
+python3 "${ADT_COMPONENT_ROOT}/skills/property-based-testing/scripts/detect_and_dispatch.py" --language "<detected language>"
+```
+
+This script decides support — it does not detect anything itself (see its
+own module docstring). When the language is neither `Python` nor `JS/TS`,
+or no language was passed at all, it prints the exact message below and
+exits non-zero. **Stop here — no partial run, no file written**, exactly as
+the Gherkin "Unsupported or undetected language" scenario requires:
+
+```
+Unsupported language: <detected|unknown> — supported: Python, JS/TS.
+```
+
+`<detected>` is the actual detected language name (e.g. `Go`, `C#`) when
+Step 1 found one but it isn't supported; the literal word `unknown` when
+Step 1 found nothing at all.
+
+On a supported language, the script prints which generator to dispatch to
+next and exits `0` — continue to Step 3.
+
+### Step 3: Install the property-testing tool if missing
+
+Follow project-init's own detection-gated-tool install pattern (`Step 4:
+Install missing tools` of `project-init/SKILL.md`) rather than inventing a
+new install mechanism — the tool is only installed when it's actually
+missing from the target project:
+
+- **Python — Hypothesis.** Add `hypothesis` to the project's own
+  dev-dependency mechanism (`pyproject.toml` dev group or
+  `requirements-dev.txt`, creating the latter if neither exists), exactly
+  as project-init's Python lane already does for `ruff`/`mypy`/`pytest`.
+- **JS/TS — fast-check.** `npm install --save-dev fast-check`, mirroring
+  project-init's existing `npm` devDependency install shape for
+  `oxlint`/`@playwright/test`.
+
+Never a global/user-level install — same repo-level-only rule project-init
+states for every lane and capability tool.
+
+### Step 4: Generate the property test
+
+- **Python** — invoke Step 4.1's scaffold directly:
+
+  ```bash
+  python3 "${ADT_COMPONENT_ROOT}/skills/property-based-testing/scripts/hypothesis_scaffold.py" <module_path> <function_name> [--out-dir <dir>]
+  ```
+
+  It derives a round-trip property (a literal `encode`/`decode` pair) or an
+  invariant property (a recognized docstring postcondition phrase near a
+  type hint), writes `test_<function_name>_properties.py`, and prints its
+  path. When neither heuristic matches, it prints the exact "No property
+  derived" message and writes nothing — report that message verbatim rather
+  than fabricating a property.
+
+- **JS/TS** — follow
+  [`references/languages/javascript.md`](../../../assets/plugins/dev-team/skills/property-based-testing/references/languages/javascript.md)
+  for the fast-check equivalent of the Python scaffold above: the same
+  round-trip/invariant heuristic (an `encode`/`decode` export pair, or a
+  recognized postcondition phrase in a JSDoc comment near a type
+  signature), emitting a runnable `fc.assert(fc.property(...))` test file.
+
+### Step 5: Recommend the mutation-testing follow-up (documentation only)
+
+After Step 4 writes a test file, **recommend** — do not auto-run —
+verifying it actually catches behavioral changes:
+
+> Run `dev-team:mutation-testing` against the generated test file and report the
+> resulting mutation score.
+
+This skill never invokes `dev-team:mutation-testing` itself; that stays a separate,
+user-initiated step so this skill doesn't re-implement mutation-testing's
+own orchestration.
+
+## When not to apply
+
+- A function with no obvious round-trip pair or documented invariant — see
+  Step 4's "No property derived" message rather than generating a weak
+  "doesn't crash" test.
+- A language other than Python or JS/TS, or a project whose stack detection
+  is ambiguous — see Step 2's unsupported-language message.

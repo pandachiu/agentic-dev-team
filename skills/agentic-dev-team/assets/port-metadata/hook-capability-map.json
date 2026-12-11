@@ -1,0 +1,541 @@
+{
+  "source_commit": "b60821654a4396b0dc927706d82fde2eebbcb2c4",
+  "source_hook_invocations": 57,
+  "routes": {
+    "explicit workflow/helper": 37,
+    "native evidence/state replacement": 4,
+    "native PreToolUse bridge within active run": 16
+  },
+  "hooks": [
+    {
+      "component": "dev-team",
+      "event": "SessionStart",
+      "matcher": "startup|resume|clear",
+      "source": "plugins/dev-team/hooks/pending_review_notify.py",
+      "target": "assets/plugins/dev-team/hooks/pending_review_notify.py",
+      "route": "explicit workflow/helper",
+      "notes": "Retained implementation is not automatically registered as an original hook."
+    },
+    {
+      "component": "dev-team",
+      "event": "SessionStart",
+      "matcher": "startup|resume|clear",
+      "source": "plugins/dev-team/hooks/repo_review_nudge.py",
+      "target": "assets/plugins/dev-team/hooks/repo_review_nudge.py",
+      "route": "explicit workflow/helper",
+      "notes": "Retained implementation is not automatically registered as an original hook."
+    },
+    {
+      "component": "dev-team",
+      "event": "SessionStart",
+      "matcher": "startup|resume|clear",
+      "source": "plugins/dev-team/hooks/mcp_json_repowise_nudge.py",
+      "target": "assets/plugins/dev-team/hooks/mcp_json_repowise_nudge.py",
+      "route": "explicit workflow/helper",
+      "notes": "Retained implementation is not automatically registered as an original hook."
+    },
+    {
+      "component": "dev-team",
+      "event": "SessionStart",
+      "matcher": "startup|resume|clear",
+      "source": "plugins/dev-team/hooks/codegraph_bootstrap.py",
+      "target": "assets/plugins/dev-team/hooks/codegraph_bootstrap.py",
+      "route": "explicit workflow/helper",
+      "notes": "Retained implementation is not automatically registered as an original hook."
+    },
+    {
+      "component": "dev-team",
+      "event": "SessionStart",
+      "matcher": "startup|resume|clear",
+      "source": "plugins/dev-team/hooks/autocompact_setup_nudge.py",
+      "target": "assets/plugins/dev-team/hooks/autocompact_setup_nudge.py",
+      "route": "explicit workflow/helper",
+      "notes": "Retained implementation is not automatically registered as an original hook."
+    },
+    {
+      "component": "dev-team",
+      "event": "SessionStart",
+      "matcher": "compact",
+      "source": "plugins/dev-team/hooks/post_compact_state_reinject.py",
+      "target": "assets/plugins/dev-team/hooks/post_compact_state_reinject.py",
+      "route": "native evidence/state replacement",
+      "notes": "native SessionStart state restoration"
+    },
+    {
+      "component": "dev-team",
+      "event": "UserPromptSubmit",
+      "matcher": "*",
+      "source": "plugins/dev-team/hooks/telemetry.py",
+      "target": "assets/plugins/dev-team/hooks/telemetry.py",
+      "route": "explicit workflow/helper",
+      "notes": "Retained implementation is not automatically registered as an original hook."
+    },
+    {
+      "component": "dev-team",
+      "event": "PreToolUse",
+      "matcher": "Write|Edit",
+      "source": "plugins/dev-team/hooks/pre_tool_guard.py",
+      "target": "assets/plugins/dev-team/hooks/pre_tool_guard.py",
+      "route": "native PreToolUse bridge within active run",
+      "notes": "Exact decoded native tool payload; no independent source hook registration. Native evidence checks run first."
+    },
+    {
+      "component": "dev-team",
+      "event": "PreToolUse",
+      "matcher": "Write|Edit",
+      "source": "plugins/dev-team/hooks/contract_version_guard.py",
+      "target": "assets/plugins/dev-team/hooks/contract_version_guard.py",
+      "route": "native PreToolUse bridge within active run",
+      "notes": "Exact decoded native tool payload; no independent source hook registration. Native evidence checks run first."
+    },
+    {
+      "component": "dev-team",
+      "event": "PreToolUse",
+      "matcher": "Write|Edit",
+      "source": "plugins/dev-team/hooks/refactor_test_freeze_guard.py",
+      "target": "assets/plugins/dev-team/hooks/refactor_test_freeze_guard.py",
+      "route": "native PreToolUse bridge within active run",
+      "notes": "Exact decoded native tool payload; no independent source hook registration. Native evidence checks run first."
+    },
+    {
+      "component": "dev-team",
+      "event": "PreToolUse",
+      "matcher": "Write|Edit",
+      "source": "plugins/dev-team/hooks/boundary_events_write_guard.py",
+      "target": "assets/plugins/dev-team/hooks/boundary_events_write_guard.py",
+      "route": "native PreToolUse bridge within active run",
+      "notes": "Exact decoded native tool payload; no independent source hook registration. Native evidence checks run first."
+    },
+    {
+      "component": "dev-team",
+      "event": "PreToolUse",
+      "matcher": "Write|Edit",
+      "source": "plugins/dev-team/hooks/feature_record_guard.py",
+      "target": "assets/plugins/dev-team/hooks/feature_record_guard.py",
+      "route": "native PreToolUse bridge within active run",
+      "notes": "Exact decoded native tool payload; no independent source hook registration. Native evidence checks run first."
+    },
+    {
+      "component": "dev-team",
+      "event": "PreToolUse",
+      "matcher": "Write|Edit|NotebookEdit",
+      "source": "plugins/dev-team/hooks/verify_guard_edit_marker.py",
+      "target": "assets/plugins/dev-team/hooks/verify_guard_edit_marker.py",
+      "route": "native PreToolUse bridge within active run",
+      "notes": "Exact decoded native tool payload; no independent source hook registration. Native evidence checks run first."
+    },
+    {
+      "component": "dev-team",
+      "event": "PreToolUse",
+      "matcher": "Bash",
+      "source": "plugins/dev-team/hooks/destructive_guard.py",
+      "target": "assets/plugins/dev-team/hooks/destructive_guard.py",
+      "route": "native PreToolUse bridge within active run",
+      "notes": "Exact decoded native tool payload; no independent source hook registration. Native evidence checks run first."
+    },
+    {
+      "component": "dev-team",
+      "event": "PreToolUse",
+      "matcher": "Bash",
+      "source": "plugins/dev-team/hooks/refactor_test_bash_guard.py",
+      "target": "assets/plugins/dev-team/hooks/refactor_test_bash_guard.py",
+      "route": "native PreToolUse bridge within active run",
+      "notes": "Exact decoded native tool payload; no independent source hook registration. Native evidence checks run first."
+    },
+    {
+      "component": "dev-team",
+      "event": "PreToolUse",
+      "matcher": "Bash",
+      "source": "plugins/dev-team/hooks/pre_pr_review.py",
+      "target": "assets/plugins/dev-team/hooks/pre_pr_review.py",
+      "route": "native evidence/state replacement",
+      "notes": "native commit/publish ledger gate"
+    },
+    {
+      "component": "dev-team",
+      "event": "PreToolUse",
+      "matcher": "Bash",
+      "source": "plugins/dev-team/hooks/internal_double_gate.py",
+      "target": "assets/plugins/dev-team/hooks/internal_double_gate.py",
+      "route": "native PreToolUse bridge within active run",
+      "notes": "Exact decoded native tool payload; no independent source hook registration. Native evidence checks run first."
+    },
+    {
+      "component": "dev-team",
+      "event": "PreToolUse",
+      "matcher": "Bash",
+      "source": "plugins/dev-team/hooks/pre_commit_knowledge_index.py",
+      "target": "assets/plugins/dev-team/hooks/pre_commit_knowledge_index.py",
+      "route": "native PreToolUse bridge within active run",
+      "notes": "Exact decoded native tool payload; no independent source hook registration. Native evidence checks run first."
+    },
+    {
+      "component": "dev-team",
+      "event": "PreToolUse",
+      "matcher": "Bash",
+      "source": "plugins/dev-team/hooks/telemetry.py",
+      "target": "assets/plugins/dev-team/hooks/telemetry.py",
+      "route": "explicit workflow/helper",
+      "notes": "Retained implementation is not automatically registered as an original hook."
+    },
+    {
+      "component": "dev-team",
+      "event": "PreToolUse",
+      "matcher": "Bash",
+      "source": "plugins/dev-team/hooks/verify_guard.py",
+      "target": "assets/plugins/dev-team/hooks/verify_guard.py",
+      "route": "native PreToolUse bridge within active run",
+      "notes": "Exact decoded native tool payload; no independent source hook registration. Native evidence checks run first."
+    },
+    {
+      "component": "dev-team",
+      "event": "PreToolUse",
+      "matcher": "Bash",
+      "source": "plugins/dev-team/hooks/bash_retry_guard.py",
+      "target": "assets/plugins/dev-team/hooks/bash_retry_guard.py",
+      "route": "native PreToolUse bridge within active run",
+      "notes": "Exact decoded native tool payload; no independent source hook registration. Native evidence checks run first."
+    },
+    {
+      "component": "dev-team",
+      "event": "PreToolUse",
+      "matcher": "Bash",
+      "source": "plugins/dev-team/hooks/stryker_xunit_shim_guard.py",
+      "target": "assets/plugins/dev-team/hooks/stryker_xunit_shim_guard.py",
+      "route": "native PreToolUse bridge within active run",
+      "notes": "Exact decoded native tool payload; no independent source hook registration. Native evidence checks run first."
+    },
+    {
+      "component": "dev-team",
+      "event": "PreToolUse",
+      "matcher": "Bash",
+      "source": "plugins/dev-team/hooks/mutation_testing_smoke_gate.py",
+      "target": "assets/plugins/dev-team/hooks/mutation_testing_smoke_gate.py",
+      "route": "native PreToolUse bridge within active run",
+      "notes": "Exact decoded native tool payload; no independent source hook registration. Native evidence checks run first."
+    },
+    {
+      "component": "dev-team",
+      "event": "PreToolUse",
+      "matcher": "Bash",
+      "source": "plugins/dev-team/hooks/scan_bash_command_for_banned_scripts.py",
+      "target": "assets/plugins/dev-team/hooks/scan_bash_command_for_banned_scripts.py",
+      "route": "native PreToolUse bridge within active run",
+      "notes": "Exact decoded native tool payload; no independent source hook registration. Native evidence checks run first."
+    },
+    {
+      "component": "dev-team",
+      "event": "PreToolUse",
+      "matcher": "Bash",
+      "source": "plugins/dev-team/hooks/boundary_events_write_guard.py",
+      "target": "assets/plugins/dev-team/hooks/boundary_events_write_guard.py",
+      "route": "native PreToolUse bridge within active run",
+      "notes": "Exact decoded native tool payload; no independent source hook registration. Native evidence checks run first."
+    },
+    {
+      "component": "dev-team",
+      "event": "PreToolUse",
+      "matcher": "Skill",
+      "source": "plugins/dev-team/hooks/telemetry.py",
+      "target": "assets/plugins/dev-team/hooks/telemetry.py",
+      "route": "explicit workflow/helper",
+      "notes": "Retained implementation is not automatically registered as an original hook."
+    },
+    {
+      "component": "dev-team",
+      "event": "PreToolUse",
+      "matcher": "Read",
+      "source": "plugins/dev-team/hooks/code_intelligence_nudge.py",
+      "target": "assets/plugins/dev-team/hooks/code_intelligence_nudge.py",
+      "route": "explicit workflow/helper",
+      "notes": "Retained implementation is not automatically registered as an original hook."
+    },
+    {
+      "component": "dev-team",
+      "event": "PreToolUse",
+      "matcher": "Grep",
+      "source": "plugins/dev-team/hooks/code_intelligence_nudge.py",
+      "target": "assets/plugins/dev-team/hooks/code_intelligence_nudge.py",
+      "route": "explicit workflow/helper",
+      "notes": "Retained implementation is not automatically registered as an original hook."
+    },
+    {
+      "component": "dev-team",
+      "event": "PreToolUse",
+      "matcher": "Glob",
+      "source": "plugins/dev-team/hooks/code_intelligence_nudge.py",
+      "target": "assets/plugins/dev-team/hooks/code_intelligence_nudge.py",
+      "route": "explicit workflow/helper",
+      "notes": "Retained implementation is not automatically registered as an original hook."
+    },
+    {
+      "component": "dev-team",
+      "event": "PreToolUse",
+      "matcher": "Agent|Task",
+      "source": "plugins/dev-team/hooks/agent_dispatch_ledger.py",
+      "target": "assets/plugins/dev-team/hooks/agent_dispatch_ledger.py",
+      "route": "explicit workflow/helper",
+      "notes": "Retained implementation is not automatically registered as an original hook."
+    },
+    {
+      "component": "dev-team",
+      "event": "PreToolUse",
+      "matcher": "Agent|Task",
+      "source": "plugins/dev-team/hooks/checkpoint_dispatch_instrument.py",
+      "target": "assets/plugins/dev-team/hooks/checkpoint_dispatch_instrument.py",
+      "route": "explicit workflow/helper",
+      "notes": "Retained implementation is not automatically registered as an original hook."
+    },
+    {
+      "component": "dev-team",
+      "event": "PreToolUse",
+      "matcher": "Agent|Task",
+      "source": "plugins/dev-team/hooks/subagent_skill_context.py",
+      "target": "assets/plugins/dev-team/hooks/subagent_skill_context.py",
+      "route": "explicit workflow/helper",
+      "notes": "Retained implementation is not automatically registered as an original hook."
+    },
+    {
+      "component": "dev-team",
+      "event": "PostToolUse",
+      "matcher": "Edit|Write",
+      "source": "plugins/dev-team/hooks/js_fp_review.py",
+      "target": "assets/plugins/dev-team/hooks/js_fp_review.py",
+      "route": "explicit workflow/helper",
+      "notes": "Retained implementation is not automatically registered as an original hook."
+    },
+    {
+      "component": "dev-team",
+      "event": "PostToolUse",
+      "matcher": "Edit|Write",
+      "source": "plugins/dev-team/hooks/token_efficiency_review.py",
+      "target": "assets/plugins/dev-team/hooks/token_efficiency_review.py",
+      "route": "explicit workflow/helper",
+      "notes": "Retained implementation is not automatically registered as an original hook."
+    },
+    {
+      "component": "dev-team",
+      "event": "PostToolUse",
+      "matcher": "Edit|Write",
+      "source": "plugins/dev-team/hooks/eval_compliance_check.py",
+      "target": "assets/plugins/dev-team/hooks/eval_compliance_check.py",
+      "route": "explicit workflow/helper",
+      "notes": "Retained implementation is not automatically registered as an original hook."
+    },
+    {
+      "component": "dev-team",
+      "event": "PostToolUse",
+      "matcher": "Edit|Write",
+      "source": "plugins/dev-team/hooks/tdd_guard.py",
+      "target": "assets/plugins/dev-team/hooks/tdd_guard.py",
+      "route": "explicit workflow/helper",
+      "notes": "Retained implementation is not automatically registered as an original hook."
+    },
+    {
+      "component": "dev-team",
+      "event": "PostToolUse",
+      "matcher": "Edit|Write",
+      "source": "plugins/dev-team/hooks/knowledge_index.py",
+      "target": "assets/plugins/dev-team/hooks/knowledge_index.py",
+      "route": "explicit workflow/helper",
+      "notes": "Retained implementation is not automatically registered as an original hook."
+    },
+    {
+      "component": "dev-team",
+      "event": "PostToolUse",
+      "matcher": "Edit|Write",
+      "source": "plugins/dev-team/hooks/skills_index.py",
+      "target": "assets/plugins/dev-team/hooks/skills_index.py",
+      "route": "explicit workflow/helper",
+      "notes": "Retained implementation is not automatically registered as an original hook."
+    },
+    {
+      "component": "dev-team",
+      "event": "PostToolUse",
+      "matcher": "Bash",
+      "source": "plugins/dev-team/hooks/mutation_gate.py",
+      "target": "assets/plugins/dev-team/hooks/mutation_gate.py",
+      "route": "explicit workflow/helper",
+      "notes": "Executes mutation tools and can alter test state: only explicit authorised mutation workflow, not automatically activated."
+    },
+    {
+      "component": "dev-team",
+      "event": "PostToolUse",
+      "matcher": "Bash",
+      "source": "plugins/dev-team/hooks/refactor_test_revert_guard.py",
+      "target": "assets/plugins/dev-team/hooks/refactor_test_revert_guard.py",
+      "route": "explicit workflow/helper",
+      "notes": "Reactive file revert/removal is not automatically activated; native preventive freeze and explicit recovery workflow replace it."
+    },
+    {
+      "component": "dev-team",
+      "event": "PostToolUse",
+      "matcher": "Read",
+      "source": "plugins/dev-team/hooks/version_check.py",
+      "target": "assets/plugins/dev-team/hooks/version_check.py",
+      "route": "explicit workflow/helper",
+      "notes": "Retained implementation is not automatically registered as an original hook."
+    },
+    {
+      "component": "dev-team",
+      "event": "PostToolUse",
+      "matcher": "mcp__codegraph__.*",
+      "source": "plugins/dev-team/hooks/code_intelligence_turn_mark.py",
+      "target": "assets/plugins/dev-team/hooks/code_intelligence_turn_mark.py",
+      "route": "explicit workflow/helper",
+      "notes": "Retained implementation is not automatically registered as an original hook."
+    },
+    {
+      "component": "dev-team",
+      "event": "PostToolUse",
+      "matcher": "mcp__plugin_repowise_repowise__.*",
+      "source": "plugins/dev-team/hooks/code_intelligence_turn_mark.py",
+      "target": "assets/plugins/dev-team/hooks/code_intelligence_turn_mark.py",
+      "route": "explicit workflow/helper",
+      "notes": "Retained implementation is not automatically registered as an original hook."
+    },
+    {
+      "component": "dev-team",
+      "event": "PostToolUse",
+      "matcher": "Skill",
+      "source": "plugins/dev-team/hooks/phase_marker.py",
+      "target": "assets/plugins/dev-team/hooks/phase_marker.py",
+      "route": "explicit workflow/helper",
+      "notes": "Retained implementation is not automatically registered as an original hook."
+    },
+    {
+      "component": "dev-team",
+      "event": "PostToolUse",
+      "matcher": "*",
+      "source": "plugins/dev-team/hooks/scan_worktree_for_banned_scripts.py",
+      "target": "assets/plugins/dev-team/hooks/scan_worktree_for_banned_scripts.py",
+      "route": "explicit workflow/helper",
+      "notes": "Retained implementation is not automatically registered as an original hook."
+    },
+    {
+      "component": "dev-team",
+      "event": "SessionEnd",
+      "matcher": "*",
+      "source": "plugins/dev-team/hooks/session_learning_trigger.py",
+      "target": "assets/plugins/dev-team/hooks/session_learning_trigger.py",
+      "route": "explicit workflow/helper",
+      "notes": "Explicit DEV_TEAM_AUTO_REVIEW=on plus telemetry consent; bounded native read-only proposals, never applied automatically. No global SessionEnd registration."
+    },
+    {
+      "component": "dev-team",
+      "event": "Stop",
+      "matcher": "*",
+      "source": "plugins/dev-team/hooks/cost_meter.py",
+      "target": "assets/plugins/dev-team/hooks/cost_meter.py",
+      "route": "explicit workflow/helper",
+      "notes": "Native actual usage records and explicit native meter; unknown billing is null. No original Stop/SubagentStop hook enabled."
+    },
+    {
+      "component": "dev-team",
+      "event": "Stop",
+      "matcher": "*",
+      "source": "plugins/dev-team/hooks/task_completion_metrics.py",
+      "target": "assets/plugins/dev-team/hooks/task_completion_metrics.py",
+      "route": "explicit workflow/helper",
+      "notes": "Retained implementation is not automatically registered as an original hook."
+    },
+    {
+      "component": "dev-team",
+      "event": "SubagentStop",
+      "matcher": "*",
+      "source": "plugins/dev-team/hooks/cost_meter.py",
+      "target": "assets/plugins/dev-team/hooks/cost_meter.py",
+      "route": "explicit workflow/helper",
+      "notes": "Native actual usage records and explicit native meter; unknown billing is null. No original Stop/SubagentStop hook enabled."
+    },
+    {
+      "component": "dev-team",
+      "event": "SubagentStop",
+      "matcher": "*",
+      "source": "plugins/dev-team/hooks/task_completion_metrics.py",
+      "target": "assets/plugins/dev-team/hooks/task_completion_metrics.py",
+      "route": "explicit workflow/helper",
+      "notes": "Retained implementation is not automatically registered as an original hook."
+    },
+    {
+      "component": "dev-team",
+      "event": "SubagentStop",
+      "matcher": "*",
+      "source": "plugins/dev-team/hooks/subagent_completion_guard.py",
+      "target": "assets/plugins/dev-team/hooks/subagent_completion_guard.py",
+      "route": "explicit workflow/helper",
+      "notes": "Retained implementation is not automatically registered as an original hook."
+    },
+    {
+      "component": "dev-team",
+      "event": "SubagentStop",
+      "matcher": "*",
+      "source": "plugins/dev-team/hooks/review_verdict_recorder.py",
+      "target": "assets/plugins/dev-team/hooks/review_verdict_recorder.py",
+      "route": "native evidence/state replacement",
+      "notes": "explicit native verdict record with evidence and actual agent identity"
+    },
+    {
+      "component": "dev-team",
+      "event": "SubagentStop",
+      "matcher": "*",
+      "source": "plugins/dev-team/hooks/acceptance_examination_recorder.py",
+      "target": "assets/plugins/dev-team/hooks/acceptance_examination_recorder.py",
+      "route": "native evidence/state replacement",
+      "notes": "explicit native examination record"
+    },
+    {
+      "component": "security-assessment",
+      "event": "PreToolUse",
+      "matcher": "Bash",
+      "source": "plugins/security-assessment/hooks/redteam-guard.sh",
+      "target": "assets/plugins/security-assessment/hooks/redteam-guard.sh",
+      "route": "explicit workflow/helper",
+      "notes": "Not globally registered: broad source orchestrator matcher could conflict. Real harness itself requires REDTEAM_AUTHORIZED except dry-run; workflow requires explicit scope and applicable authorisation."
+    },
+    {
+      "component": "security-assessment",
+      "event": "PreToolUse",
+      "matcher": "Agent",
+      "source": "plugins/security-assessment/hooks/agent-dispatch-log.sh",
+      "target": "assets/plugins/security-assessment/hooks/agent-dispatch-log.sh",
+      "route": "explicit workflow/helper",
+      "notes": "Retained implementation is not automatically registered as an original hook."
+    },
+    {
+      "component": "security-assessment",
+      "event": "PostToolUse",
+      "matcher": "Edit|Write",
+      "source": "plugins/security-assessment/hooks/static-scan-on-edit.sh",
+      "target": "assets/plugins/security-assessment/hooks/static-scan-on-edit.sh",
+      "route": "explicit workflow/helper",
+      "notes": "Tool execution belongs explicit scoped security workflow, not automatic edit hooks."
+    },
+    {
+      "component": "security-assessment",
+      "event": "PostToolUse",
+      "matcher": "Agent",
+      "source": "plugins/security-assessment/hooks/agent-dispatch-log.sh",
+      "target": "assets/plugins/security-assessment/hooks/agent-dispatch-log.sh",
+      "route": "explicit workflow/helper",
+      "notes": "Retained implementation is not automatically registered as an original hook."
+    }
+  ],
+  "additional_native_routes": [
+    {
+      "event": "SessionStart",
+      "helper": "assets/plugins/dev-team/skills/upgrade/scripts/enable_autoupdate.py",
+      "args": [
+        "--refresh-if-enabled",
+        "--project",
+        "<event cwd>"
+      ],
+      "default": "disabled/no write/no subprocess",
+      "timeout_seconds": 45,
+      "scope": "marketplace catalogue refresh only"
+    }
+  ],
+  "port_version": "0.2.1",
+  "validated_date": "2026-11-18",
+  "packaging_validated_date": "2026-11-19"
+}

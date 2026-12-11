@@ -1,0 +1,1242 @@
+{
+  "source_commit": "b60821654a4396b0dc927706d82fde2eebbcb2c4",
+  "workflows": 120,
+  "roles": 62,
+  "native_rewrites": [
+    "dev-team:agent-audit",
+    "dev-team:agent-eval",
+    "dev-team:artifact-lifecycle",
+    "dev-team:careful",
+    "dev-team:claude-setup-review",
+    "dev-team:context-loading-protocol",
+    "dev-team:cost-report",
+    "dev-team:doctor",
+    "dev-team:freeze",
+    "dev-team:guard",
+    "dev-team:harness-e2e-check",
+    "dev-team:headless-run",
+    "dev-team:help",
+    "dev-team:performance-metrics",
+    "dev-team:project-init",
+    "dev-team:review",
+    "dev-team:session-review",
+    "dev-team:setup",
+    "dev-team:telemetry",
+    "dev-team:unfreeze",
+    "dev-team:upgrade",
+    "dev-team:version",
+    "marketplace-dev:add-plugin",
+    "marketplace-dev:agent-add",
+    "marketplace-dev:agent-create",
+    "marketplace-dev:agent-remove",
+    "marketplace-dev:plugin-audit",
+    "marketplace-dev:scaffold-marketplace",
+    "marketplace-dev:scaffold-plugin",
+    "security-assessment:upgrade"
+  ],
+  "role_rewrites": [
+    "dev-team:claude-setup-review",
+    "marketplace-dev:plugin-best-practices-review"
+  ],
+  "linked_source_resources": [
+    "docs/adr/0034-do-not-build-shared-context-pre-pass-for-duplicate-full-file-reads-1611.md",
+    "plugins/dev-team/hooks/mutation_testing_smoke_gate.py",
+    "plugins/dev-team/knowledge/ai-friendly-repo-guidelines.md",
+    "plugins/dev-team/knowledge/ci-cd-file-scope.md",
+    "plugins/dev-team/knowledge/codegraph-vs-graphify.md",
+    "plugins/dev-team/knowledge/dependency-breaking-techniques.md",
+    "plugins/dev-team/knowledge/documentation-style.md",
+    "plugins/dev-team/knowledge/legacy-test-strategy.md",
+    "plugins/dev-team/knowledge/long-run-waiting.md",
+    "plugins/dev-team/knowledge/owasp-detection.md",
+    "plugins/dev-team/knowledge/report-output-location.md",
+    "plugins/dev-team/knowledge/report-pdf-integration.md",
+    "plugins/dev-team/knowledge/report-to-pdf.md",
+    "plugins/dev-team/knowledge/review-agent-output-contract.md",
+    "plugins/dev-team/knowledge/review-rubric.md",
+    "plugins/dev-team/knowledge/telemetry-schema.md",
+    "plugins/dev-team/knowledge/test-file-indicators.md",
+    "plugins/dev-team/knowledge/testability-patterns.md",
+    "plugins/dev-team/knowledge/verification-mode.md",
+    "plugins/dev-team/skills/build/references/acceptance-examination.md",
+    "plugins/dev-team/skills/build/references/static-self-heal.md",
+    "plugins/dev-team/skills/code-review/examples/sample-report.md",
+    "plugins/dev-team/skills/code-review/output-format.md",
+    "plugins/dev-team/skills/code-review/sliced-mode.md",
+    "plugins/dev-team/skills/coverage-baseline/references/multi-project-discovery.md",
+    "plugins/dev-team/skills/coverage-delta/references/mutation-gate.md",
+    "plugins/dev-team/skills/mutation-night-watch/references/scheduling.md",
+    "plugins/dev-team/skills/mutation-testing/references/languages",
+    "plugins/dev-team/skills/mutation-testing/references/languages/csharp-stryker-net.md",
+    "plugins/dev-team/skills/mutation-testing/references/languages/go-go-mutesting.md",
+    "plugins/dev-team/skills/mutation-testing/references/languages/javascript-stryker.md",
+    "plugins/dev-team/skills/mutation-testing/references/time-estimation.md",
+    "plugins/dev-team/skills/mutation-testing/references/tool-detection.md",
+    "plugins/dev-team/skills/mutation-testing/references/workflow-callers.md",
+    "plugins/dev-team/skills/mutation-testing/scripts/mutation_exclude_policy.py",
+    "plugins/dev-team/skills/mutation-testing/scripts/mutation_feasibility_gate.py",
+    "plugins/dev-team/skills/mutation-testing/scripts/mutation_nightwatch.py",
+    "plugins/dev-team/skills/mutation-testing/scripts/mutation_nightwatch_stacks.py",
+    "plugins/dev-team/skills/mutation-testing/scripts/mutation_report.py",
+    "plugins/dev-team/skills/mutation-testing/scripts/xunit_v3_feature_detector.py",
+    "plugins/dev-team/skills/performance-benchmark/examples/report-format.md",
+    "plugins/dev-team/skills/project-init/references/capability-tools.md",
+    "plugins/dev-team/skills/project-init/references/configs.md",
+    "plugins/dev-team/skills/property-based-testing/references/languages/javascript.md",
+    "plugins/dev-team/skills/property-based-testing/scripts/detect_and_dispatch.py",
+    "plugins/dev-team/skills/source-verification/scripts/claim_extractor.py",
+    "plugins/dev-team/skills/specs/references/completeness-checklist.md",
+    "plugins/dev-team/skills/specs/references/extraction.md",
+    "plugins/dev-team/skills/specs/references/glossary.md",
+    "plugins/dev-team/skills/specs/references/persistence.md",
+    "plugins/dev-team/skills/specs/references/predictability-check.md",
+    "plugins/dev-team/skills/static-analysis-integration/references/language-setup.md",
+    "plugins/dev-team/skills/static-analysis-integration/references/tool-configs.md",
+    "plugins/dev-team/skills/stryker-xunit-v2-shim/references/shim-howto.md",
+    "plugins/marketplace-dev/skills/agent-skill-authoring/references/templates.md"
+  ],
+  "unresolved_upstream_links": [
+    {
+      "entry": "dev-team:adr-tools",
+      "target": "N-old-title.md"
+    },
+    {
+      "entry": "dev-team:adr-tools",
+      "target": "M-new-title.md"
+    },
+    {
+      "entry": "dev-team:ubiquitous-language",
+      "target": "Order.md"
+    },
+    {
+      "entry": "dev-team:ubiquitous-language",
+      "target": "Payment.md"
+    },
+    {
+      "entry": "dev-team:ubiquitous-language",
+      "target": "OrderLine.md"
+    },
+    {
+      "entry": "dev-team:ubiquitous-language",
+      "target": "Money.md"
+    },
+    {
+      "entry": "dev-team:ubiquitous-language",
+      "target": "Address.md"
+    },
+    {
+      "entry": "dev-team:ubiquitous-language",
+      "target": "OrderSubmitted.md"
+    },
+    {
+      "entry": "dev-team:ubiquitous-language",
+      "target": "PricingPolicy.md"
+    },
+    {
+      "entry": "dev-team:ubiquitous-language",
+      "target": "FulfillmentWindow.md"
+    }
+  ],
+  "source_to_target": [
+    {
+      "source": "plugins/dev-team/skills/adr-tools/SKILL.md",
+      "target": "references/workflows/dev-team/adr-tools.md",
+      "source_sha256": "97910cba4e6956d7258e8a1f2d33b0ed5fa3efed9b1143c388266495cba3d50a",
+      "target_sha256": "2d4ca5e88039ed63e19cc4e05dcccdb7336b724b4065255646695a5df0f244bd"
+    },
+    {
+      "source": "plugins/dev-team/skills/agent-audit/SKILL.md",
+      "target": "references/workflows/dev-team/agent-audit.md",
+      "source_sha256": "bad78fc3e2dd86083312c5472045a3a94c90f789794f7f9a6b5d39cf0fa4927c",
+      "target_sha256": "a4b2ac3e160f7271478d888c357b8dc36b930150cf8cf58391c92c68b732c22b"
+    },
+    {
+      "source": "plugins/dev-team/skills/agent-eval/SKILL.md",
+      "target": "references/workflows/dev-team/agent-eval.md",
+      "source_sha256": "760573e2148792271efc93a762862e104591b43861b31e752aee2c4a1e73021d",
+      "target_sha256": "bc87eaa9c21adbb2a2069aab749a7adc14bfc742e8037ceeca7c389fe4b29d07"
+    },
+    {
+      "source": "plugins/dev-team/skills/agent-readiness/SKILL.md",
+      "target": "references/workflows/dev-team/agent-readiness.md",
+      "source_sha256": "9a9cbfd253d4b074af6facd3f22c7cc2e7629e4cee6c4ed2e2f423f303596403",
+      "target_sha256": "19e22316adbcff5525a88b5c0cc8d88efa3ee1309ee1414e1886df02370da61a"
+    },
+    {
+      "source": "plugins/dev-team/skills/api-design/SKILL.md",
+      "target": "references/workflows/dev-team/api-design.md",
+      "source_sha256": "8b577d3c95ab9774ab4f43ab9aae8e68f671785ea150a14366395c760c7b3cd1",
+      "target_sha256": "09cf8d839c5d5c144e34978502cc53c5afe882ec6cef12dc91c3fe6dd78c2a44"
+    },
+    {
+      "source": "plugins/dev-team/skills/apply-fixes/SKILL.md",
+      "target": "references/workflows/dev-team/apply-fixes.md",
+      "source_sha256": "48a2850fd2f7f5e8fe91b188bbcfdc1b253324ad041e41afaae9e101bd414235",
+      "target_sha256": "2d337b273ea918fd7e09b839a9fb0096a5abbfeb93c71582bc982a73d58cc946"
+    },
+    {
+      "source": "plugins/dev-team/skills/apply-test-doubles/SKILL.md",
+      "target": "references/workflows/dev-team/apply-test-doubles.md",
+      "source_sha256": "552fa344288d93d8e2e88c3e3d284e76b53af9f7adf7d9168693843bf408ac4a",
+      "target_sha256": "d9e3f245f1ac6a2ff6d9d6f8d8412caf509239a85dc952552a9d965e28fb184d"
+    },
+    {
+      "source": "plugins/dev-team/skills/artifact-lifecycle/SKILL.md",
+      "target": "references/workflows/dev-team/artifact-lifecycle.md",
+      "source_sha256": "fd268f1c5998aec2f34d41f0c6577a321c293a28c0c196d30017f3d455618a18",
+      "target_sha256": "692d1af9158946f182b911e597e9e6e1b013547e2ed549cf29fbfd9bf32eb409"
+    },
+    {
+      "source": "plugins/dev-team/skills/autoship/SKILL.md",
+      "target": "references/workflows/dev-team/autoship.md",
+      "source_sha256": "dc71129b8a6b897df64f5a4a6aab102cb51e70c229e3e7f0f30c5a5b1584a692",
+      "target_sha256": "976dc9ecf1665dc30b35b9a6c4c1af9b9818ba351dae1ae45e0f024d8b5e4d28"
+    },
+    {
+      "source": "plugins/dev-team/skills/benchmark/SKILL.md",
+      "target": "references/workflows/dev-team/benchmark.md",
+      "source_sha256": "f01e7173baee9859434030e0ca31d5851cc938246ea9203f40d5d6b7ade9e67e",
+      "target_sha256": "ba79cb8c57cfa2888e30918fd7be4f2677a449fc42c9887ae5982d1929c75993"
+    },
+    {
+      "source": "plugins/dev-team/skills/branch-workflow/SKILL.md",
+      "target": "references/workflows/dev-team/branch-workflow.md",
+      "source_sha256": "5a35101685cc6aa85d29f3cbbb612db2a3453c509f995bf8254bc33bdd496ccc",
+      "target_sha256": "dc7c714fff6fe65febeed56016e50e2fc67b39a4d160e33bab99b3fb1ac4175b"
+    },
+    {
+      "source": "plugins/dev-team/skills/browse/SKILL.md",
+      "target": "references/workflows/dev-team/browse.md",
+      "source_sha256": "049b542bd1b50af4d64271726ad168d45a2fd055738ef1a2f8be03d3b66e8b3d",
+      "target_sha256": "045e4a21a49de106f45a20b71e9b0f23e22233e5a1041bddbd9bf0057c1336b1"
+    },
+    {
+      "source": "plugins/dev-team/skills/browser-testing/SKILL.md",
+      "target": "references/workflows/dev-team/browser-testing.md",
+      "source_sha256": "74c804861c5e3f2cca527c15762e2def3dc613fda914ed1f3bbd56bae3a0bccf",
+      "target_sha256": "928436a5780c338e871da8f6f0c5a5da4eaee35eb5cbd6200e086c80992cb879"
+    },
+    {
+      "source": "plugins/dev-team/skills/build/SKILL.md",
+      "target": "references/workflows/dev-team/build.md",
+      "source_sha256": "a52b6d58e78cb1b42c6a2e83ecfe453a16e11f5884eb6cd005ede5e10c771d52",
+      "target_sha256": "87c405e9803bae0dab0874fcd2a30f890d52771eada50c3b4c33ea106c939fd5"
+    },
+    {
+      "source": "plugins/dev-team/skills/careful/SKILL.md",
+      "target": "references/workflows/dev-team/careful.md",
+      "source_sha256": "299ed8aa5627d4531ae51f0851923c55159822221b1a7f96570678463b6cfb45",
+      "target_sha256": "f110317983c49a591bd01aec08de1d7cbc0404e270e5750ca474e156027f4871"
+    },
+    {
+      "source": "plugins/dev-team/skills/cd-test-architecture/SKILL.md",
+      "target": "references/workflows/dev-team/cd-test-architecture.md",
+      "source_sha256": "a3787c9782cdf183036cefd05f44f7314682e1ad23d75f99f95142c3954b5058",
+      "target_sha256": "f77740d58f788825380b5253c0b73c46361fa640cf08a44cdea4ec995772cbaa"
+    },
+    {
+      "source": "plugins/dev-team/skills/ci-debugging/SKILL.md",
+      "target": "references/workflows/dev-team/ci-debugging.md",
+      "source_sha256": "4baf7ad90745f47bbac5359bf0e7b55962742a769a436a6f87e9748cf3613518",
+      "target_sha256": "4145f84cafc22f14df00f67ac1f1d68450d69e436f3bd3e480a6e710ad59c2dd"
+    },
+    {
+      "source": "plugins/dev-team/skills/claude-setup-review/SKILL.md",
+      "target": "references/workflows/dev-team/claude-setup-review.md",
+      "source_sha256": "6068a2f6b0972a260cd66fcb7e03ae1b5cbd8c5113dc0430a34d79c27c9a96de",
+      "target_sha256": "91861adfdba2659ae7d1d63055917b654e0250715dbfaebe085f5c205c132afc"
+    },
+    {
+      "source": "plugins/dev-team/skills/co-evolution-audit/SKILL.md",
+      "target": "references/workflows/dev-team/co-evolution-audit.md",
+      "source_sha256": "b013ba359ee8cda46d9451438d64a9df95b135be1020a2ac339d55673b679143",
+      "target_sha256": "370e77ccd5fd4fe65ea214db15b88de4a0f2cf807be92dcab6cb28f2ccd08fe8"
+    },
+    {
+      "source": "plugins/dev-team/skills/code-review/SKILL.md",
+      "target": "references/workflows/dev-team/code-review.md",
+      "source_sha256": "b11a8797ba800a29367d93c214aab27f6ebb27ad091257bb3227a33393ca34c9",
+      "target_sha256": "a9b4132d88506f1ba67b46965baff6aebefad009762d2d6a7f6e38b4c25f06a0"
+    },
+    {
+      "source": "plugins/dev-team/skills/competitive-analysis/SKILL.md",
+      "target": "references/workflows/dev-team/competitive-analysis.md",
+      "source_sha256": "4ba69568f67b9b99c4d7ebab84f4137a390f54a6ebc41dca6e2799f65b2fc826",
+      "target_sha256": "0a4aefd256a035b34d65c4ff3e3b2f5ccc81f9d6da6ce1e97e4bc5b05d12790b"
+    },
+    {
+      "source": "plugins/dev-team/skills/context-loading-protocol/SKILL.md",
+      "target": "references/workflows/dev-team/context-loading-protocol.md",
+      "source_sha256": "2312e238fd5ded3dab23a4e730dcdace7dad9282963727badea863bf710606bf",
+      "target_sha256": "9ff46f6d9fe452205f09f0629a42249b5a88e8c25a8fb1bf39527f9714073663"
+    },
+    {
+      "source": "plugins/dev-team/skills/continue/SKILL.md",
+      "target": "references/workflows/dev-team/continue.md",
+      "source_sha256": "028c47da3a397087c34ea6dcd03b43f31b6a5130bdfb99f7de987b455e2f9b0c",
+      "target_sha256": "2736e5facfaee219b48b154719e42bc3b45c3be629b758afe1ecbcccc3d170ff"
+    },
+    {
+      "source": "plugins/dev-team/skills/cost-report/SKILL.md",
+      "target": "references/workflows/dev-team/cost-report.md",
+      "source_sha256": "6e5e5c3a35a86f516eca6de42ee880c3b6f3854a13657f6d8dd59645fabe13a1",
+      "target_sha256": "b76bdb832c824d1e2bfa284d5493311ea6c7ddd76d795d9fb3bc3d905e574523"
+    },
+    {
+      "source": "plugins/dev-team/skills/coverage-baseline/SKILL.md",
+      "target": "references/workflows/dev-team/coverage-baseline.md",
+      "source_sha256": "c3ccaa2c4e2a78ff30bd26457f72a58bab7ed7ca9bf570d0589d786786f9b807",
+      "target_sha256": "43c260ec682bfa87b1cf82799ecd041a6d51635512bc897f8945add1f42a0364"
+    },
+    {
+      "source": "plugins/dev-team/skills/coverage-delta/SKILL.md",
+      "target": "references/workflows/dev-team/coverage-delta.md",
+      "source_sha256": "6d03034d8fa2ce76e4ce6e7d430a1b660bd2f5b5001b6701fa0d80c9bfb4770d",
+      "target_sha256": "514ee797e751f27f443b174b0e8385ebaa9a0f29e818ca5d70c0fc98142ccf19"
+    },
+    {
+      "source": "plugins/dev-team/skills/design-doc/SKILL.md",
+      "target": "references/workflows/dev-team/design-doc.md",
+      "source_sha256": "9d7a386e59da7dac6ca09137616c2fa969c35566f776872476303389cb606690",
+      "target_sha256": "509f80761827aefef3dab5a2c68696d25b54b0453eaf31e36083466a7737a93f"
+    },
+    {
+      "source": "plugins/dev-team/skills/design-interrogation/SKILL.md",
+      "target": "references/workflows/dev-team/design-interrogation.md",
+      "source_sha256": "e4a9e75eab839a214d93e0c5f12cda960da0de5d11f7af2d08d0554c3ece1fef",
+      "target_sha256": "001289f21baaaae9ad6641d165cc1712139b1741a181626eb7a8e071b5bd1d55"
+    },
+    {
+      "source": "plugins/dev-team/skills/design-it-twice/SKILL.md",
+      "target": "references/workflows/dev-team/design-it-twice.md",
+      "source_sha256": "b84df5de5b6db273ad57e2d61d49f0cfa82823436c12a6fc49ead993a9799632",
+      "target_sha256": "cbbe3bffd0369f197e1f180bfb79be01cdee82ed4f371fa27c6069053ee0dc1c"
+    },
+    {
+      "source": "plugins/dev-team/skills/docker-image-audit/SKILL.md",
+      "target": "references/workflows/dev-team/docker-image-audit.md",
+      "source_sha256": "1a59ea7b893bd972239240baa18707aeecff8f55811ab8abca2d0c373d951987",
+      "target_sha256": "57830e892ee1a0e22666b0a0b0cd60eae3f3b90508d3328001d23436bb36788c"
+    },
+    {
+      "source": "plugins/dev-team/skills/docker-image-create/SKILL.md",
+      "target": "references/workflows/dev-team/docker-image-create.md",
+      "source_sha256": "975b22de6efb59d52056a5b874e94aa37a90f0f248f0110bbddbcdd865dceb47",
+      "target_sha256": "6d0249a64772437741af246b53a199126035e3a25de712aa4ce7ff316ca0df7b"
+    },
+    {
+      "source": "plugins/dev-team/skills/doctor/SKILL.md",
+      "target": "references/workflows/dev-team/doctor.md",
+      "source_sha256": "a2f62389c7abcad3f82fea6765a6a0cbf8863d65a327242768d86a6f2debd613",
+      "target_sha256": "b9d593cdea9cce0638cbb1b7f96bc8cc4c800ef470e0005704cbcca7e3595520"
+    },
+    {
+      "source": "plugins/dev-team/skills/domain-analysis/SKILL.md",
+      "target": "references/workflows/dev-team/domain-analysis.md",
+      "source_sha256": "83a067ef0ba56e65abf5a28ad56c6a333a3afae013f7cd72fc44fd1dea66b33c",
+      "target_sha256": "9735555f92a89634a5352bc3c4d2dfb08b2640224cbaad7c3127b309c1bb4617"
+    },
+    {
+      "source": "plugins/dev-team/skills/domain-driven-design/SKILL.md",
+      "target": "references/workflows/dev-team/domain-driven-design.md",
+      "source_sha256": "d10903b2450f0cf2230d61456f21f2b9cde04614e8c5433be0df20539a67284c",
+      "target_sha256": "bcff1491f16c337b847198c3478ab7d7b7982748cd5d3660d199580fa4e2fbb7"
+    },
+    {
+      "source": "plugins/dev-team/skills/exploratory-testing/SKILL.md",
+      "target": "references/workflows/dev-team/exploratory-testing.md",
+      "source_sha256": "f42f7556c9f5387fbd20020734169b7cdcbea74e31673095ce3068131657f2bb",
+      "target_sha256": "c5673b022905dbe52c9d6c6288330cce87fe622740f1ed9b61fffc4af6b1c397"
+    },
+    {
+      "source": "plugins/dev-team/skills/explore/SKILL.md",
+      "target": "references/workflows/dev-team/explore.md",
+      "source_sha256": "6352b5ab466d04256224e5153ba336a2e448e2f3153c64421bd556810991421a",
+      "target_sha256": "150574e01a16cec3fdeeeb78c68953a098a80e29649c02498c766dc64d12f614"
+    },
+    {
+      "source": "plugins/dev-team/skills/farley-score/SKILL.md",
+      "target": "references/workflows/dev-team/farley-score.md",
+      "source_sha256": "5843f58514d56da7e72249e8423e17ce3422e2c6212d2b3390d89149e82f643b",
+      "target_sha256": "7a978e81158c21cd9a2f785f04e407d230f97d7229be7fd27d7c9547395c621c"
+    },
+    {
+      "source": "plugins/dev-team/skills/feature-file-validation/SKILL.md",
+      "target": "references/workflows/dev-team/feature-file-validation.md",
+      "source_sha256": "99c98d713bda7cdc744eb86129f03700f4c69f85cd0ea3948352f3e6971c7fbf",
+      "target_sha256": "c23b1bfbaf24e0cdd0b48885de7f2de3931e80304586e10bbe5535ce6521b19b"
+    },
+    {
+      "source": "plugins/dev-team/skills/feedback-learning/SKILL.md",
+      "target": "references/workflows/dev-team/feedback-learning.md",
+      "source_sha256": "a84b012968931def7ce5087b2c12a5b7be0ad1ada22a0b60abc44f2a7b51a0ee",
+      "target_sha256": "49967acc8d84aa799f1d23c6349a70376e36e7c7ae87dbe0eaa0e7ccc3ba1991"
+    },
+    {
+      "source": "plugins/dev-team/skills/fix/SKILL.md",
+      "target": "references/workflows/dev-team/fix.md",
+      "source_sha256": "8edd49a7393069533c12d194a8925cccdc1ed09add6def14685568909872d889",
+      "target_sha256": "cc61fa46f2f712b695f93366f38d53564d6ec164af659443b912eb0d2d6df3e7"
+    },
+    {
+      "source": "plugins/dev-team/skills/freeze/SKILL.md",
+      "target": "references/workflows/dev-team/freeze.md",
+      "source_sha256": "5384b0ac72b35c6b47fa03fd6cf2dcef60790d1a55f6e624200eb40eadd9a1f4",
+      "target_sha256": "6c13b71746863c346c7a0d6adea5497f5f7fb8fdf81118805af227487adaa5e1"
+    },
+    {
+      "source": "plugins/dev-team/skills/frontend-architecture/SKILL.md",
+      "target": "references/workflows/dev-team/frontend-architecture.md",
+      "source_sha256": "3c8f38a985807042b35c6a87b1a16e0d0d41b1fd4e7063fd495e8658c998069f",
+      "target_sha256": "98034ebb12607e064890b6002e1d10290428e72a9e290d93cb8e652b7ef30bd8"
+    },
+    {
+      "source": "plugins/dev-team/skills/gherkin-derive/SKILL.md",
+      "target": "references/workflows/dev-team/gherkin-derive.md",
+      "source_sha256": "a0abd61d99ebde931aa9356c6c206cb617b197d0abd37af725a3472c03c78a70",
+      "target_sha256": "fd14a3075c712b2f1667acbd1db3f572720a19ed6ef8d4775cb8b33e4381ca70"
+    },
+    {
+      "source": "plugins/dev-team/skills/gherkin-public/SKILL.md",
+      "target": "references/workflows/dev-team/gherkin-public.md",
+      "source_sha256": "d2e4c564641f1807456959937190813876248a4717d835e05ea55056cdcbed92",
+      "target_sha256": "537d81348d034877f77efe10650e096d75855edd3b47eb49da5e6c9a4aafd940"
+    },
+    {
+      "source": "plugins/dev-team/skills/governance-compliance/SKILL.md",
+      "target": "references/workflows/dev-team/governance-compliance.md",
+      "source_sha256": "d193511e66b6391517e1fdaa84412cbfef2d15c5e1a6996aec71fb106c58d932",
+      "target_sha256": "c7edda09037d42a061b815e02074bc4a14c63c8ea9c36b0b07c59bee6082acf1"
+    },
+    {
+      "source": "plugins/dev-team/skills/guard/SKILL.md",
+      "target": "references/workflows/dev-team/guard.md",
+      "source_sha256": "b5061ad5cfeafe4ad3156919b570fd2dba1a14b19d1fd3880739552647f4baf8",
+      "target_sha256": "8429d738d214802107c414ff93e0233726f5897f9dfad39d5c192c35e4438854"
+    },
+    {
+      "source": "plugins/dev-team/skills/handoff/SKILL.md",
+      "target": "references/workflows/dev-team/handoff.md",
+      "source_sha256": "b18b6009db57fb7e56537b75eaa929d22f1d65b55f422664b721b64592934560",
+      "target_sha256": "711c796472267cc100a4c79a16ed0a35a242f193108cea4ec77cd4382f7b4d6a"
+    },
+    {
+      "source": "plugins/dev-team/skills/harness-audit/SKILL.md",
+      "target": "references/workflows/dev-team/harness-audit.md",
+      "source_sha256": "cb347ccf205afe42f21b9372dd6067a2a0d6deb7d1cb67dfbbf46baea5b2386c",
+      "target_sha256": "73ce76b4957efecf11a69a4f3942350e00fbca5464a8674a5f8634ac75c8b4b8"
+    },
+    {
+      "source": "plugins/dev-team/skills/harness-e2e-check/SKILL.md",
+      "target": "references/workflows/dev-team/harness-e2e-check.md",
+      "source_sha256": "7e603034d524bf410194a21a26a1d9497f56fcebd207a8df95896ea71b84075c",
+      "target_sha256": "29d4d5b38c549cba9a6ea0c19937748e55350627acbc8d43251ed616663cd783"
+    },
+    {
+      "source": "plugins/dev-team/skills/headless-run/SKILL.md",
+      "target": "references/workflows/dev-team/headless-run.md",
+      "source_sha256": "080af9400a03d3c6152350646edbe016d70e381dc8654be8cf410d2c9134a855",
+      "target_sha256": "f5b3656c63c984a0c7044c63fc363cff74d49a35750c094e1bac294d211cfb27"
+    },
+    {
+      "source": "plugins/dev-team/skills/help/SKILL.md",
+      "target": "references/workflows/dev-team/help.md",
+      "source_sha256": "7632120c60b3f61c27431cffee6ec3f5cfe1ff15bf0196f00f6bd11db4623994",
+      "target_sha256": "2db11194e5721f6002c552d67d73f910f19158a780c7e9d4233af9c8a7aaa70c"
+    },
+    {
+      "source": "plugins/dev-team/skills/hexagonal-architecture/SKILL.md",
+      "target": "references/workflows/dev-team/hexagonal-architecture.md",
+      "source_sha256": "59a5fda414f729dbdc3aa67ad8269792affd48d1d31b171296b94f8a5dc7d1bd",
+      "target_sha256": "9a0d8c434ede70e89a435f43c6e674f2a5db8a44eb525544dcf10a7e19d1266e"
+    },
+    {
+      "source": "plugins/dev-team/skills/human-oversight-protocol/SKILL.md",
+      "target": "references/workflows/dev-team/human-oversight-protocol.md",
+      "source_sha256": "d95442ae4e01a3bd8601a9de4d395a9e44a62138053b1615b230f09f97ffdfc6",
+      "target_sha256": "da617d3e16e1687beebde2cad64a7d465a2c07d127bbeebc56a55589a3252658"
+    },
+    {
+      "source": "plugins/dev-team/skills/issues-from-assessment/SKILL.md",
+      "target": "references/workflows/dev-team/issues-from-assessment.md",
+      "source_sha256": "ed728b9833af8d7cda2b9914965dd9039a1493ace4c905e49cab603e71a0f3af",
+      "target_sha256": "a07ce5d4d6391465dea5fd95740cda835357b492696b807279e6a7ad0e2945d0"
+    },
+    {
+      "source": "plugins/dev-team/skills/issues-from-plan/SKILL.md",
+      "target": "references/workflows/dev-team/issues-from-plan.md",
+      "source_sha256": "a2da7c35968020d20444a3d4d7f7fd102f79edda1b8c13fb667e895e91c5cff3",
+      "target_sha256": "481665b173899ddf3c61ce726d3db02e0fd0bb6e3f1d1d0b01271bb7be875298"
+    },
+    {
+      "source": "plugins/dev-team/skills/lane/SKILL.md",
+      "target": "references/workflows/dev-team/lane.md",
+      "source_sha256": "8981afa9655041f97bd08bc86e7b86f811ad0dcfb7ebcaf3fc6706c3e12f5172",
+      "target_sha256": "f61356cacf3353b6d0b4febb60d0b638234210725a6d7fa7fe750981a6d0eb05"
+    },
+    {
+      "source": "plugins/dev-team/skills/legacy-code/SKILL.md",
+      "target": "references/workflows/dev-team/legacy-code.md",
+      "source_sha256": "44849971e6618704ec1ebb41a98dde01a367c4eee8978bbd5c6d722201a68c28",
+      "target_sha256": "94736417b0a6c86e1e8732a414fedeae3b2fa81b31fb973c6bc0b1957f916728"
+    },
+    {
+      "source": "plugins/dev-team/skills/long-eval/SKILL.md",
+      "target": "references/workflows/dev-team/long-eval.md",
+      "source_sha256": "de6e2986a6d2e7001301b335ffd02829d49c34f2605729943ba5ca4900cfdb45",
+      "target_sha256": "cbe62f992962e14644163db6e04729288b8a9ab2b38c5f3a57209e717c93c520"
+    },
+    {
+      "source": "plugins/dev-team/skills/mermaid-diagramming/SKILL.md",
+      "target": "references/workflows/dev-team/mermaid-diagramming.md",
+      "source_sha256": "0e0ccce0251ee911d7ad168ae13ffa53f1f2f01e945723845131ca177718a8e2",
+      "target_sha256": "945f988693553325e4da9c074126ea2dfe88d02c7d417d21375d7aa90efd5843"
+    },
+    {
+      "source": "plugins/dev-team/skills/mutation-night-watch/SKILL.md",
+      "target": "references/workflows/dev-team/mutation-night-watch.md",
+      "source_sha256": "da101450ec0a54dbb31e6e442a7aa8fcc4f74a10a52c646797798bc1ad7a57d4",
+      "target_sha256": "58ab5d7fa65b4ad9d231d9ddad1c04202ba43d83dcb792e64e30a4a3c902b484"
+    },
+    {
+      "source": "plugins/dev-team/skills/mutation-testing/SKILL.md",
+      "target": "references/workflows/dev-team/mutation-testing.md",
+      "source_sha256": "38d3fc0b7cbc5f5bb50cb8a98328f8bcdd35e68bfeb5aad8623fc935bbfc6f44",
+      "target_sha256": "44efbed13deb4d923db86c01c965e5d4124c7d871a18c758bc0ee6b8c6cec36f"
+    },
+    {
+      "source": "plugins/dev-team/skills/orchestration-benchmark/SKILL.md",
+      "target": "references/workflows/dev-team/orchestration-benchmark.md",
+      "source_sha256": "82139ef1f15e28c5d3f4ad94e385890d11c735dda9b42fc5731790ce4957b744",
+      "target_sha256": "0d5e8c7cdb1ac7be744f92944bd8c6571b373e48ea14c6f6202a685145360354"
+    },
+    {
+      "source": "plugins/dev-team/skills/performance-benchmark/SKILL.md",
+      "target": "references/workflows/dev-team/performance-benchmark.md",
+      "source_sha256": "94255c2dee869c44eebe4ff1907332ae65adeed0056d615dc34607d17fad1942",
+      "target_sha256": "4fbf942c6e31dc14ad4c1df64e5984aab650dc4610a25726fcc1f345c0e362b5"
+    },
+    {
+      "source": "plugins/dev-team/skills/performance-metrics/SKILL.md",
+      "target": "references/workflows/dev-team/performance-metrics.md",
+      "source_sha256": "3f23583fcbd7c4ec3194fcee5c46ee77c45c08954b324dab1448e986e861bd75",
+      "target_sha256": "c5f3d78e92dc60929fc3e1edc6d12644c6095750f8e7cdffa18952a9621499d0"
+    },
+    {
+      "source": "plugins/dev-team/skills/plan/SKILL.md",
+      "target": "references/workflows/dev-team/plan.md",
+      "source_sha256": "b7b31cfc65bf2b36ebe618112e49b1d0707781b2b8ae63469ba39c73c43af9fe",
+      "target_sha256": "ce37e48988b6772c45b1c8fbe55d8278992f90cee93639cc073d4d8c08e55986"
+    },
+    {
+      "source": "plugins/dev-team/skills/pr/SKILL.md",
+      "target": "references/workflows/dev-team/pr.md",
+      "source_sha256": "c5f064e410bcda8f145658d43e1fcd36f9cd2fb1dfa4bc5c546550bed65cd36b",
+      "target_sha256": "be5b501f465392afda403f31b6ec7519c2de6baf26693c59d7a082e16e48d8d0"
+    },
+    {
+      "source": "plugins/dev-team/skills/project-init/SKILL.md",
+      "target": "references/workflows/dev-team/project-init.md",
+      "source_sha256": "9e00d60ec3d81feceeed39a5a938e5c7e8473ce342680ef36633afbaf654f487",
+      "target_sha256": "bb03181ced8a47ea349ca440f3187129682abed12bcc90c3154b5b32597fa796"
+    },
+    {
+      "source": "plugins/dev-team/skills/property-based-testing/SKILL.md",
+      "target": "references/workflows/dev-team/property-based-testing.md",
+      "source_sha256": "0139d6a834fe3bb052bc7ad2cdb2986ee7276523b1546ba3cdb53047e0ef77a5",
+      "target_sha256": "2ab8d38bb43bf08dfb5fce6d4d9c7b6f96edecfda37a5b3fd084069c200e61b2"
+    },
+    {
+      "source": "plugins/dev-team/skills/proxy-resilience/SKILL.md",
+      "target": "references/workflows/dev-team/proxy-resilience.md",
+      "source_sha256": "b665157d21957d6d1d9144bae6ef688091ceab9c21d4a38da9456bf857a60053",
+      "target_sha256": "42103b9752226e1c4f50ff0a8075c256cf07614a7d8b3c13f0471582ce06c21a"
+    },
+    {
+      "source": "plugins/dev-team/skills/quality-gate-pipeline/SKILL.md",
+      "target": "references/workflows/dev-team/quality-gate-pipeline.md",
+      "source_sha256": "d802eb8059c02cad7e061d2f82322f1c202b321b312ad8811e156b2598543c2e",
+      "target_sha256": "9ae80894c162e34c40671d54b4e5f69f8afe6021e91b4ef9422be418c3c2d3ef"
+    },
+    {
+      "source": "plugins/dev-team/skills/quality-targets-converge/SKILL.md",
+      "target": "references/workflows/dev-team/quality-targets-converge.md",
+      "source_sha256": "2068d796fd669484e37ff9aaf876c83eeb7f490ba86a42a003f4de6d71adb13e",
+      "target_sha256": "ca922210badaca4ed01ab8893e0032fe9890cca01caa02c0176048651b3c0fd5"
+    },
+    {
+      "source": "plugins/dev-team/skills/repo-review/SKILL.md",
+      "target": "references/workflows/dev-team/repo-review.md",
+      "source_sha256": "43be77e29d8a4d8cf1292d0248c538a881cf79a3ef65e073c8fde372ea056369",
+      "target_sha256": "f51ff8b8921971d2ef970ff6e39e9ce658ac05a1a7e8e579b4fc13d35754954d"
+    },
+    {
+      "source": "plugins/dev-team/skills/report-pdf/SKILL.md",
+      "target": "references/workflows/dev-team/report-pdf.md",
+      "source_sha256": "2bcadc89ae456978db8ce72f4b9bada807d32c36442443d93d28a252a60b27aa",
+      "target_sha256": "d2410d32d2b5647504952904fe439c2eeea80cb424321303b06707db191838df"
+    },
+    {
+      "source": "plugins/dev-team/skills/review/SKILL.md",
+      "target": "references/workflows/dev-team/review.md",
+      "source_sha256": "569a6441a27a9a1112842ce2c75579cfb122c018b6ed020d9c5ef8dc2172ebfb",
+      "target_sha256": "2bc54cbf2bc007d1a36b40168fe8446d4c9ea2663b15f233d5640e9db5a3d6cd"
+    },
+    {
+      "source": "plugins/dev-team/skills/review-agent/SKILL.md",
+      "target": "references/workflows/dev-team/review-agent.md",
+      "source_sha256": "fe1fb99e56d41b4238dc6ae037c3266c0a75e8f02074a0a6093eb3c770c293a9",
+      "target_sha256": "f49bedfae4ea63ecd8f31d9b7f5a96dffc6ab0f1a08236c2a88461f2f02b2c07"
+    },
+    {
+      "source": "plugins/dev-team/skills/review-summary/SKILL.md",
+      "target": "references/workflows/dev-team/review-summary.md",
+      "source_sha256": "624f72bd44d5928361cef6f851f86e15e82e38b04025916f16eb65786d82a196",
+      "target_sha256": "c1767c85be2b3ce7f85dcc24280ea21de41f32205a154983000ab66971d02453"
+    },
+    {
+      "source": "plugins/dev-team/skills/run-report/SKILL.md",
+      "target": "references/workflows/dev-team/run-report.md",
+      "source_sha256": "6f5c4c798fee69b3433d612764d6989e0d2a5a284dbb2c34623087645aee4d64",
+      "target_sha256": "99e4616f1f7b4e8c98a68a7b7e94566e0d8513f41474aeb5ebf42126f6a3377c"
+    },
+    {
+      "source": "plugins/dev-team/skills/semantic-duplication-scan/SKILL.md",
+      "target": "references/workflows/dev-team/semantic-duplication-scan.md",
+      "source_sha256": "01be0951f64c1372de320530bf2ce9dc3fba2a641f04fedda0ba7a1c292b4b62",
+      "target_sha256": "1df19706bf92f2237214d5e9ff38154545d835425c9790be1a6f6951bdb41b46"
+    },
+    {
+      "source": "plugins/dev-team/skills/semantic-scan/SKILL.md",
+      "target": "references/workflows/dev-team/semantic-scan.md",
+      "source_sha256": "139b6f9a84f9f0c3c162d23b60e3b7d71cd34eff91c1e0fc76a8bdd35b175f33",
+      "target_sha256": "20e637448219bf0d6377cff708289491ef08a6856e4a1c63a341d616e822fe24"
+    },
+    {
+      "source": "plugins/dev-team/skills/semgrep-analyze/SKILL.md",
+      "target": "references/workflows/dev-team/semgrep-analyze.md",
+      "source_sha256": "f6dff5ef1bc2c0c3db1ccb06e39b069c88a955359e9c3ecc8b5b6bb0a0eb4a19",
+      "target_sha256": "e40807ad5e720169962342c7ac5c6fb03cf3338c525ced68ee725be916038b07"
+    },
+    {
+      "source": "plugins/dev-team/skills/session-review/SKILL.md",
+      "target": "references/workflows/dev-team/session-review.md",
+      "source_sha256": "12fd460357442087a07b0eff6c1970c832d9005005c2a34abd6ebe8b1ed6700c",
+      "target_sha256": "fe2d72718548fc8fb73bcc9f48a77a12d726a58209593530095522a7d2b0be74"
+    },
+    {
+      "source": "plugins/dev-team/skills/setup/SKILL.md",
+      "target": "references/workflows/dev-team/setup.md",
+      "source_sha256": "069a2e9fa906e5010d773a625e35323d67ebd16ed775e706fa38cf3c0d93517e",
+      "target_sha256": "222b74293204c855cdfaa3cee2fbdea8fa6fd9d82cf94bf05c4f5c9e35bbcd2f"
+    },
+    {
+      "source": "plugins/dev-team/skills/ship/SKILL.md",
+      "target": "references/workflows/dev-team/ship.md",
+      "source_sha256": "0349c51fcdd14f980c835c540f123d387bbde09b4279f2618a9800a2a8e003e3",
+      "target_sha256": "65b52c29098f551cd62e8a6e128c6bc73f9767f8c67e157deedca87899738aee"
+    },
+    {
+      "source": "plugins/dev-team/skills/source-verification/SKILL.md",
+      "target": "references/workflows/dev-team/source-verification.md",
+      "source_sha256": "8981d6ee5644d31873dab479aba1e838ab45c08d216b7cdc919b142515d3c432",
+      "target_sha256": "e3d0c5ba026d3cc398b39245ec42822ee231820af30f281db8904c4c14e29bf7"
+    },
+    {
+      "source": "plugins/dev-team/skills/specs/SKILL.md",
+      "target": "references/workflows/dev-team/specs.md",
+      "source_sha256": "e1bc058b3d15ec5146d19c10734f7bb6e9afcf1f23736ad10d0fcb6c624e5656",
+      "target_sha256": "ca1ea189886a8a73a157019d01fa405c5e769376270f221ca4fc193c7175a874"
+    },
+    {
+      "source": "plugins/dev-team/skills/speculative-build/SKILL.md",
+      "target": "references/workflows/dev-team/speculative-build.md",
+      "source_sha256": "f39e2061fac768ec7c5f97084e73183ff5199ffee853536a8432dfe7199a885a",
+      "target_sha256": "8c5e3bf11fbf9fd95c73f0883123aa5abf2453f75c0677126ea8bc436e127e9d"
+    },
+    {
+      "source": "plugins/dev-team/skills/static-analysis-integration/SKILL.md",
+      "target": "references/workflows/dev-team/static-analysis-integration.md",
+      "source_sha256": "c29d285cd5e0f1483b23c20443008e09282ac8f14f9b029f07832eece4ed373c",
+      "target_sha256": "a991f048d70b5029fb07fc652743e10156467b83d1c4f4d17cd986bb588d9fab"
+    },
+    {
+      "source": "plugins/dev-team/skills/stryker-xunit-v2-shim/SKILL.md",
+      "target": "references/workflows/dev-team/stryker-xunit-v2-shim.md",
+      "source_sha256": "8090b9ee4ddd876c9671b4d557518ef7fd2887a072652f4b2e6a3cf61555c0f8",
+      "target_sha256": "4d507c46d96ca33c0b83981b2b92e5efd1f5e0b224472f4c36e1a98978cf951d"
+    },
+    {
+      "source": "plugins/dev-team/skills/systematic-debugging/SKILL.md",
+      "target": "references/workflows/dev-team/systematic-debugging.md",
+      "source_sha256": "46f036a7fa35c7398c5bcfc477f8adcc4774b7e80d2e1ab7b0014d3442569f72",
+      "target_sha256": "f41f4ec176f7999917c25c2a91843417f6ac007f2de08f869ee5e2bd1bc746c9"
+    },
+    {
+      "source": "plugins/dev-team/skills/telemetry/SKILL.md",
+      "target": "references/workflows/dev-team/telemetry.md",
+      "source_sha256": "c1d50ac8540ae6426b8b00fa428dee811aa003a94697d2e6b9f64ee1dcf44880",
+      "target_sha256": "42178c783fc90f55b6f4b154e83b632be390584a994b8d8f3fe3032fe4cb3b85"
+    },
+    {
+      "source": "plugins/dev-team/skills/test-audit-disable/SKILL.md",
+      "target": "references/workflows/dev-team/test-audit-disable.md",
+      "source_sha256": "5f44949f71b8df11a8fa29230dbd379a7e6f0227a8adc67afb8fc551fd69ca56",
+      "target_sha256": "8559dfa1a561884b6458cf620207154df08de16e056a2ab7c5f325cfe8be0a87"
+    },
+    {
+      "source": "plugins/dev-team/skills/test-design/SKILL.md",
+      "target": "references/workflows/dev-team/test-design.md",
+      "source_sha256": "604d41bdc2cd21c2e4653c34248af62a03b6166c1aed330380ce55fadd98349b",
+      "target_sha256": "c8e569712c2c3dd7ff04089ff2ab88037090cf02699eacdbff6cc956174a9a51"
+    },
+    {
+      "source": "plugins/dev-team/skills/test-design-advisor/SKILL.md",
+      "target": "references/workflows/dev-team/test-design-advisor.md",
+      "source_sha256": "298f140db529c5ba03a58632ee874682d771338830ec0869f698a4b6e9156786",
+      "target_sha256": "152154481ba47d3df10c64b9401c4cb01ca539078eb4a5120bbd45b399d28b11"
+    },
+    {
+      "source": "plugins/dev-team/skills/test-driven-development/SKILL.md",
+      "target": "references/workflows/dev-team/test-driven-development.md",
+      "source_sha256": "0861547143ebc0cc8581fc77792931f2e49095290c3a63f84ce70e7061122584",
+      "target_sha256": "500320a0f171c657290617357d4c72b8f0387129a0016f8f0d8a41133d6413a0"
+    },
+    {
+      "source": "plugins/dev-team/skills/test-health/SKILL.md",
+      "target": "references/workflows/dev-team/test-health.md",
+      "source_sha256": "57b8a73279398ad04e0664e3efb4b2c276f96198e0079ab7a32e809145b91abd",
+      "target_sha256": "88d0904bf1e84f7203e3eb478ac6281bab071eeaa625f9c96376c4e8636570c1"
+    },
+    {
+      "source": "plugins/dev-team/skills/test-improve/SKILL.md",
+      "target": "references/workflows/dev-team/test-improve.md",
+      "source_sha256": "8f14a68018a0ce632407f32eeec7b679973fb2f0dff0b2ea27a406c3a142b2c6",
+      "target_sha256": "ed8f0dc8b4f2f170f11788a0acd53adcf69681f290a0c221d63c10db030ad36b"
+    },
+    {
+      "source": "plugins/dev-team/skills/threat-modeling/SKILL.md",
+      "target": "references/workflows/dev-team/threat-modeling.md",
+      "source_sha256": "9204bdd86d9fc99b6f985607ac7cc89111917ab1f3c760220f5acd9d2b656f4e",
+      "target_sha256": "22979012561872f5abb53a129a497fce9f0cfa51b0eeebc09643e81978d6673b"
+    },
+    {
+      "source": "plugins/dev-team/skills/triage/SKILL.md",
+      "target": "references/workflows/dev-team/triage.md",
+      "source_sha256": "ad5855cd5f28b6d4150b683ad5be19b94ea68ff458851f1d0e94cfa1cbbaf25e",
+      "target_sha256": "9c8bf1291601614750fb2abbf6f602b668930b4bb2990eb7773b99d613789128"
+    },
+    {
+      "source": "plugins/dev-team/skills/ubiquitous-language/SKILL.md",
+      "target": "references/workflows/dev-team/ubiquitous-language.md",
+      "source_sha256": "49a6348f62636bf84d1bd255457d5a9fe66aa5ef797bb2664e0a2448ed1428db",
+      "target_sha256": "7b7ca28da5525c52329e30b9b9c86d582308c3a584d520d09a5217e812dd68cf"
+    },
+    {
+      "source": "plugins/dev-team/skills/unfreeze/SKILL.md",
+      "target": "references/workflows/dev-team/unfreeze.md",
+      "source_sha256": "bf1b12e9ce9a48bc48f006d73ad9bd3e63109a6158a651a43d2797070b0b7e73",
+      "target_sha256": "ce4753695fceb7bf41524e3b9ffde51a1353fbfb8c564906a96f657af55ebdab"
+    },
+    {
+      "source": "plugins/dev-team/skills/upgrade/SKILL.md",
+      "target": "references/workflows/dev-team/upgrade.md",
+      "source_sha256": "f04da3363a3ed9c9ff5887bd744715d9094e8366645fb5cee53f87170af418e2",
+      "target_sha256": "ab5f23162bfcf298e9eaa837bbe650a084110d5fcc32859495232482d0e69e30"
+    },
+    {
+      "source": "plugins/dev-team/skills/version/SKILL.md",
+      "target": "references/workflows/dev-team/version.md",
+      "source_sha256": "b732c81872fb2b3ccf9c01841e4c8aa5a2c14f349b0c1a99c5474b8d4936277b",
+      "target_sha256": "dbe84e4257d3bfb0b576bfa6d49e58f51cbef60d421a51668257be0c6f8a888c"
+    },
+    {
+      "source": "plugins/marketplace-dev/skills/add-plugin/SKILL.md",
+      "target": "references/workflows/marketplace-dev/add-plugin.md",
+      "source_sha256": "dd392ed9156929487bc94e9777bb0eb0202ff656f00e67aaae3f3d2f977ff245",
+      "target_sha256": "68579b99af524f85dd18b8d7ff21ef598dcfc37cf17d1ee57b4049a913fcc633"
+    },
+    {
+      "source": "plugins/marketplace-dev/skills/agent-add/SKILL.md",
+      "target": "references/workflows/marketplace-dev/agent-add.md",
+      "source_sha256": "d6de00ac81bba22f4d895772b22b3331652aab76a2dfb9afa6c62d327798e6c7",
+      "target_sha256": "e94940d2ee48d4e4d09fff5ab9d117dc711a5d9281707e39a9f2524a5f1d28e4"
+    },
+    {
+      "source": "plugins/marketplace-dev/skills/agent-create/SKILL.md",
+      "target": "references/workflows/marketplace-dev/agent-create.md",
+      "source_sha256": "5f979163b04a9cb2d56a61b6020d41d5cac02c82e89292252ed26afc8627c20a",
+      "target_sha256": "8757a12410dba16bb0273c9fc60fa265dd38372c49293c0a3e59b85293ac70a9"
+    },
+    {
+      "source": "plugins/marketplace-dev/skills/agent-remove/SKILL.md",
+      "target": "references/workflows/marketplace-dev/agent-remove.md",
+      "source_sha256": "e7d855a72f20679650a8821acd89deb59dc0e9cc7250c31ac32ec94758fb14d2",
+      "target_sha256": "cd4367c5c902ad7f37a8b5b0ef81dff45d3228a3df1d7844c1331a020b7349bc"
+    },
+    {
+      "source": "plugins/marketplace-dev/skills/agent-skill-authoring/SKILL.md",
+      "target": "references/workflows/marketplace-dev/agent-skill-authoring.md",
+      "source_sha256": "db4b69ea99b9f19e5dd72831562f4e2bcb2342b028a81c864638b63aa238df9c",
+      "target_sha256": "4949f5b49c3e7f99b67b5e0b32db76099260ae0ba21229e808c35a1e54cf4d84"
+    },
+    {
+      "source": "plugins/marketplace-dev/skills/agent-type-advisor/SKILL.md",
+      "target": "references/workflows/marketplace-dev/agent-type-advisor.md",
+      "source_sha256": "9e4c6ef8d469701b5b09639c3ba60fbb961dc2f8b680490d76b622ce4c136b94",
+      "target_sha256": "29b77c723e9a57bee84e918bb8027d9176212c2481edacf367823c5e36f69c81"
+    },
+    {
+      "source": "plugins/marketplace-dev/skills/init-plugin-eval/SKILL.md",
+      "target": "references/workflows/marketplace-dev/init-plugin-eval.md",
+      "source_sha256": "26ef83a718c4df572c58ba54295c179bec68f079f058b9afec47e6e1b4f37db7",
+      "target_sha256": "df64fb8299b757cea332071c057b965811db9a46530f03ba1a9ea6271f3af8f1"
+    },
+    {
+      "source": "plugins/marketplace-dev/skills/plugin-audit/SKILL.md",
+      "target": "references/workflows/marketplace-dev/plugin-audit.md",
+      "source_sha256": "a0972a030c848755338e229f67405d769eb421a4540a81c2f42c5b3434b3787f",
+      "target_sha256": "5ab25b23c36e424ae983f546eedf457bd65de0c4a3c7c6d5ebc759d2b07fa10b"
+    },
+    {
+      "source": "plugins/marketplace-dev/skills/scaffold-marketplace/SKILL.md",
+      "target": "references/workflows/marketplace-dev/scaffold-marketplace.md",
+      "source_sha256": "a13ab79814c23a6cac9bab030e2011d151897c07b08c3b6511f54df83d1d8443",
+      "target_sha256": "b176a70f75d5d47499aedc7572e7e63060c5b77b81499799859a1131333d4832"
+    },
+    {
+      "source": "plugins/marketplace-dev/skills/scaffold-plugin/SKILL.md",
+      "target": "references/workflows/marketplace-dev/scaffold-plugin.md",
+      "source_sha256": "e0a9ada71771fb769219a3a057fd572d99d5603f3c1078d73378954f226aedd6",
+      "target_sha256": "f0a013d67df115f1a0da2eb4c9e7ca38fdbb3e2e8702e5376523a3217b2b9ffa"
+    },
+    {
+      "source": "plugins/security-assessment/skills/compliance-mapping/SKILL.md",
+      "target": "references/workflows/security-assessment/compliance-mapping.md",
+      "source_sha256": "a6bc787d9e8d8b1b9c10771a39f2825a89e802f6dfee68bfd6de337ae5d2c16a",
+      "target_sha256": "fff36ab355667e9dfcbae6e109aabd277fca085acb72e77ce01d9a0a17b8af8a"
+    },
+    {
+      "source": "plugins/security-assessment/skills/false-positive-reduction/SKILL.md",
+      "target": "references/workflows/security-assessment/false-positive-reduction.md",
+      "source_sha256": "8f7014d952f47f7f186e90d4d4c7ac958e963735a687e711ef7c7e92d775aea1",
+      "target_sha256": "c3fc2540c20825f0e1b8dbdf97e70702b6b5e44659ee16592ad4ff3a8c48c8cb"
+    },
+    {
+      "source": "plugins/security-assessment/skills/security-assessment-pipeline/SKILL.md",
+      "target": "references/workflows/security-assessment/security-assessment-pipeline.md",
+      "source_sha256": "f4df2682fab7a8cb702d86fffa02c7854bd0fd921bc80b7c1b735c6476d11cb0",
+      "target_sha256": "907093fafaf33df207857a95fb4ecb89a2b696dd71b1cdc80f10be06082cf9fe"
+    },
+    {
+      "source": "plugins/security-assessment/commands/cross-repo-analysis.md",
+      "target": "references/workflows/security-assessment/cross-repo-analysis.md",
+      "source_sha256": "16905645ad33048ccc42bb8992aed8da4b7034c8cc597fbfe19b5da683e5f97e",
+      "target_sha256": "70f15b6c199508666151f1404aa7026cd4178404396f0d119bb5e801a37a22b5"
+    },
+    {
+      "source": "plugins/security-assessment/commands/export-pdf.md",
+      "target": "references/workflows/security-assessment/export-pdf.md",
+      "source_sha256": "02fce42c2d18609041cd05fb01197e276243567c515538849bc5f7a893755dbf",
+      "target_sha256": "c585df9c0a090aec183877d0c168592f9a776b278eb80818ca0ca40b07470690"
+    },
+    {
+      "source": "plugins/security-assessment/commands/redteam-model.md",
+      "target": "references/workflows/security-assessment/redteam-model.md",
+      "source_sha256": "58f66ab247bd99525e47b6ccd8e9a11e94a780bfc2a4df048663aac48ef4809f",
+      "target_sha256": "5451412a4bf3c1f4e61bc42f2771a67f7bfa5a22a6dce3656299661770be905f"
+    },
+    {
+      "source": "plugins/security-assessment/commands/security-assessment.md",
+      "target": "references/workflows/security-assessment/security-assessment.md",
+      "source_sha256": "40db503b0de15c376e428b15d845fdae654185b150ff9884f81d1031537de436",
+      "target_sha256": "9b3f04841883279f221bc0fb77e9b03e2b505d789d4046edd263de6e17aeb12c"
+    },
+    {
+      "source": "plugins/security-assessment/commands/upgrade.md",
+      "target": "references/workflows/security-assessment/upgrade.md",
+      "source_sha256": "7f98e78cc9e8f7d6a8aeb9d47a1632f34b2420587f1875c3143c137ede6e75ff",
+      "target_sha256": "7e32ae349112af8e28a84626983acffc81e3b33c3c3cab2f6a28d8a6a960d8fb"
+    },
+    {
+      "source": "plugins/dev-team/agents/a11y-review.md",
+      "target": "references/roles/dev-team/a11y-review.md",
+      "source_sha256": "cda3c1276beb1998c48f1f74fc0a0dc19928b9f11360e32d5da6182e6518f2ce",
+      "target_sha256": "de98c6560b6e3cd1d49160ba5415b5e64a7b4909065184fa1854b4f270f20b83"
+    },
+    {
+      "source": "plugins/dev-team/agents/acceptance-examiner.md",
+      "target": "references/roles/dev-team/acceptance-examiner.md",
+      "source_sha256": "c9c1284afd9a90e45c923ec4bc2901f8390540dda98bb2b7957eca6bfd9f9b8d",
+      "target_sha256": "7c25d3ea0ff315ab12b9c5bba5a2d43ce0461b5d0c2766136154bd1c5f94f065"
+    },
+    {
+      "source": "plugins/dev-team/agents/adr-author.md",
+      "target": "references/roles/dev-team/adr-author.md",
+      "source_sha256": "c031c9a6eee347f76982317dc6fce95b19b9ec5991fc8c572c787115e924886f",
+      "target_sha256": "36779911640a50dec20b0c573fb078b8949d3442d0f2963a6b7ba2bb37d668e3"
+    },
+    {
+      "source": "plugins/dev-team/agents/ai-provenance-review.md",
+      "target": "references/roles/dev-team/ai-provenance-review.md",
+      "source_sha256": "d60a26d558201a9aceb389e9f9db2e39100860a3988ffa6ad7db444de0bb88a1",
+      "target_sha256": "d3a936d6a24ffa0d6bce84ff5bba5ac27b691185cf98a8b108140851f92f8fbc"
+    },
+    {
+      "source": "plugins/dev-team/agents/angular-reactivity-review.md",
+      "target": "references/roles/dev-team/angular-reactivity-review.md",
+      "source_sha256": "b053586e81209607e4bb207e4b2ffe32feef37495a2888196c0d5688c613cd28",
+      "target_sha256": "c7a5ac131a8dc2e0666714d39bd331d7cc476dfa9adc00394fef7bedc6e31e70"
+    },
+    {
+      "source": "plugins/dev-team/agents/arch-review.md",
+      "target": "references/roles/dev-team/arch-review.md",
+      "source_sha256": "8db879e6ada2dc93c34b2c9e749cd345b436b89ebb606b83cfec9ad6fe5767be",
+      "target_sha256": "4fcaf0f3abe7d0f39744a07afd7784223606efaba7cc829ee76010696bc36594"
+    },
+    {
+      "source": "plugins/dev-team/agents/architect.md",
+      "target": "references/roles/dev-team/architect.md",
+      "source_sha256": "eeb6936b9169686c561017871f11d3f908cbcb0ffce9b25dffff85ec78c2759d",
+      "target_sha256": "f529fa1befeebd545ad8c275e7397fdd2cfea6aae741a6f95428cee385c531fe"
+    },
+    {
+      "source": "plugins/dev-team/agents/autoship-batch-proposer.md",
+      "target": "references/roles/dev-team/autoship-batch-proposer.md",
+      "source_sha256": "544a1e1a68ecd2eb91739d4df98c4cacaa5f1400c1af6c289c28555af552368b",
+      "target_sha256": "bbdd0edb5e4af0be49d740db10ab9e6a46ce6ab8ea38066b950d47e2d73ad063"
+    },
+    {
+      "source": "plugins/dev-team/agents/claude-setup-review.md",
+      "target": "references/roles/dev-team/claude-setup-review.md",
+      "source_sha256": "4247e4cc86c43b6e67c8256b83ac9a4a6bdc3dc0ae37773dc4a5933625d0f27c",
+      "target_sha256": "89f8279e6ab9688b70a7c6c326f8dd4e16a22e3ac2d990e6d60204888ff2327e"
+    },
+    {
+      "source": "plugins/dev-team/agents/codebase-recon.md",
+      "target": "references/roles/dev-team/codebase-recon.md",
+      "source_sha256": "0a1ed76df105d675977dc8d99a88e12ff7ce78488ca37f91dea4ad82d144d26c",
+      "target_sha256": "82d71dcdc7d57f552092bfbfd67c22d4a8f511e43c4e96db6eabeda20f525784"
+    },
+    {
+      "source": "plugins/dev-team/agents/component-architecture-review.md",
+      "target": "references/roles/dev-team/component-architecture-review.md",
+      "source_sha256": "65600925f07f80500fbf700a529eb46cd3f8d8574d7caecd3bcee9b8ba007679",
+      "target_sha256": "c0d531ac5e8564f56c1ca819d28894662d8fe55b7280d03ac63e3f2da598ae91"
+    },
+    {
+      "source": "plugins/dev-team/agents/concurrency-review.md",
+      "target": "references/roles/dev-team/concurrency-review.md",
+      "source_sha256": "b1aa1fab59cede46d1262cd578807dd952ecebd6e0a846586727bc6cf6929793",
+      "target_sha256": "498cbbbf3c158eb2d92eb9e76a1cd15adffaed618c188e7f8b85bcbe00e2ffd8"
+    },
+    {
+      "source": "plugins/dev-team/agents/correctness-review.md",
+      "target": "references/roles/dev-team/correctness-review.md",
+      "source_sha256": "908b26b7f91bbd23335f7f27fa9971a27cc5ec61fc20865a01426e018ee4e484",
+      "target_sha256": "6c382ae2d420e7af671a49bb7eab21a1cc76df1101f71410c47f52c3714513b2"
+    },
+    {
+      "source": "plugins/dev-team/agents/data-flow-tracer.md",
+      "target": "references/roles/dev-team/data-flow-tracer.md",
+      "source_sha256": "d4fa05c659a2dcf49f7b93b8595db202a67995ddbb85a2494d1e15360b2e43fb",
+      "target_sha256": "a4b88390762282663d01fc0c392d11e9e1566ef1014be291def95952222825ac"
+    },
+    {
+      "source": "plugins/dev-team/agents/doc-review.md",
+      "target": "references/roles/dev-team/doc-review.md",
+      "source_sha256": "0f9690e5dd8b8d21576f33b6d74c1c0be85adf1714d6188add7015f34fb30a00",
+      "target_sha256": "4b0ab66e6792bfbecc306af30476e286656f4ef41859e1a6bc4401e669de2c69"
+    },
+    {
+      "source": "plugins/dev-team/agents/domain-review.md",
+      "target": "references/roles/dev-team/domain-review.md",
+      "source_sha256": "746ad37daa4d680c6b98be3a02ea0323d0990b792d86762b97373e4499f443c8",
+      "target_sha256": "d0e950f505649a8508995b7fc858795086a267cfb6b9b4f4cc60fbcf9aee5082"
+    },
+    {
+      "source": "plugins/dev-team/agents/gherkin-quality-critic.md",
+      "target": "references/roles/dev-team/gherkin-quality-critic.md",
+      "source_sha256": "88f7b0e85627c97d975647c3fef824f2cc16ba114600202ecd530da1a0e51428",
+      "target_sha256": "0c09b82114880e5ec7ff49897250d53a33a928809639f2ce1e2b2c0f1774a624"
+    },
+    {
+      "source": "plugins/dev-team/agents/js-fp-review.md",
+      "target": "references/roles/dev-team/js-fp-review.md",
+      "source_sha256": "ea205aa9cd7ee1541313d7927486d1ff2de13764edb0e9396b8246ec61205aba",
+      "target_sha256": "1297d5c5b35157ddbc5cd08ce5afd28fd51a42b4bd7bc94757a687a7ca533cb3"
+    },
+    {
+      "source": "plugins/dev-team/agents/mutation-kill.md",
+      "target": "references/roles/dev-team/mutation-kill.md",
+      "source_sha256": "c0c47bb9e411dd8f4b89ad0bd6695aafb0127ae19adc6074250875d361152b16",
+      "target_sha256": "278c37f4d1cbe57cdc48330542fea2c0d94863d6a11769e1da369673e536ee5f"
+    },
+    {
+      "source": "plugins/dev-team/agents/naming-review.md",
+      "target": "references/roles/dev-team/naming-review.md",
+      "source_sha256": "535a9a5052395090dafe60b87ac9663794b1abc3cbec8e38b86ce0f83b5a7b90",
+      "target_sha256": "34578da25c27fd896d3d4e4400e11cc776ebe3ce4df683bd130003a1eee5c514"
+    },
+    {
+      "source": "plugins/dev-team/agents/orchestrator.md",
+      "target": "references/roles/dev-team/orchestrator.md",
+      "source_sha256": "5037fb7b87209800fb5562165563ea000e0ec97bec56e1860462dbdf504b1533",
+      "target_sha256": "afbb411d716bc0da76521fdc28ff1d6e49d0ee1856349ffc80a438b801b5e2d7"
+    },
+    {
+      "source": "plugins/dev-team/agents/performance-review.md",
+      "target": "references/roles/dev-team/performance-review.md",
+      "source_sha256": "c73e63a0a257b3c9ab4a64a2335b67ed5e7ad3cebcff7c003ce8923ab13c7c61",
+      "target_sha256": "a5bbe1ced7d15623aee6fba5e7776e08e503000f4f0cad1dcb035c805f9369fb"
+    },
+    {
+      "source": "plugins/dev-team/agents/plan-review-acceptance.md",
+      "target": "references/roles/dev-team/plan-review-acceptance.md",
+      "source_sha256": "d55df01dc4695b48825855b92af9f4d571fd1d62efd0e5cb1c4a789604482041",
+      "target_sha256": "f25b2ff376eaa3421e0ce6fe9fd480c7c416debb6d1e8d3a9d5d713f6e830b59"
+    },
+    {
+      "source": "plugins/dev-team/agents/plan-review-design.md",
+      "target": "references/roles/dev-team/plan-review-design.md",
+      "source_sha256": "3b028369d9e71fed0a556c87e44d32ecd05f4c965392b9e1c9211a9064e77537",
+      "target_sha256": "f3b689f7f1f779f7dec20bd72a97f46943fbcc1dc0edaabbaf182c17743cdcfd"
+    },
+    {
+      "source": "plugins/dev-team/agents/plan-review-parallelization.md",
+      "target": "references/roles/dev-team/plan-review-parallelization.md",
+      "source_sha256": "59826a57b3abb643c8f2239d635194e547f2cdece68e3839ef5637e9e2561a4d",
+      "target_sha256": "1561147133cbe7849fc2e22980f13e2153f398a419280b9ed8b1feb74006c072"
+    },
+    {
+      "source": "plugins/dev-team/agents/plan-review-strategic.md",
+      "target": "references/roles/dev-team/plan-review-strategic.md",
+      "source_sha256": "4b93d06735d5da51568a8efac8b5d9cb1e6f2677a20939b6fa0aacaef0990b83",
+      "target_sha256": "b97802ea549462f151dfea92aa04f4864fc92f7623b3984c5fc177bfd12649c0"
+    },
+    {
+      "source": "plugins/dev-team/agents/plan-review-ux.md",
+      "target": "references/roles/dev-team/plan-review-ux.md",
+      "source_sha256": "a0b343bba39255afa380b0d02f07355faaf8b7d8ef204e604b2e92ef57d4819c",
+      "target_sha256": "36a6759f723eeef519bf598c3cd96db30edd5933d9442f59a7905593ca5742b9"
+    },
+    {
+      "source": "plugins/dev-team/agents/platform-engineer.md",
+      "target": "references/roles/dev-team/platform-engineer.md",
+      "source_sha256": "e85bc223d7f1687615d65ff1af7fdec2a754a8f613251b31b580af8afcb0ca2c",
+      "target_sha256": "4f35fc2aabb8ad380d8bc98991df61ef9e566aeba5b22f0409cfb9288e84c571"
+    },
+    {
+      "source": "plugins/dev-team/agents/product-manager.md",
+      "target": "references/roles/dev-team/product-manager.md",
+      "source_sha256": "129af660789580f89c62721f5b8b5996bec7ac04d4ac6842497953bbdce3315b",
+      "target_sha256": "a369d5286c383f6dcc40f205505f0c604d110f8c3676702f1735fff1baf521dd"
+    },
+    {
+      "source": "plugins/dev-team/agents/progress-guardian.md",
+      "target": "references/roles/dev-team/progress-guardian.md",
+      "source_sha256": "9619efbbd922dc12106500535970984bce9811cfb6a17bcc6870b789b8390a36",
+      "target_sha256": "4b6f2e22a5760a5474c079a5ce6a366a63c11b98331f2e51e8d59dbbddb21ba5"
+    },
+    {
+      "source": "plugins/dev-team/agents/qa-engineer.md",
+      "target": "references/roles/dev-team/qa-engineer.md",
+      "source_sha256": "ff2d73437c11764edc8afef188cd3c75b760d9da8ff7dd5d4bead34276b79a0d",
+      "target_sha256": "31da79e9cd493bb0aeac4e4f7c04c3d6636f5eeed4570d3eb48fb35295999964"
+    },
+    {
+      "source": "plugins/dev-team/agents/quality-reviewer.md",
+      "target": "references/roles/dev-team/quality-reviewer.md",
+      "source_sha256": "d504c65f051381011012df5a47b8f4b89bfe5ab38e9acfd4d6d160c710665fc2",
+      "target_sha256": "bed0acea41e63c919e89ae15d70ee663dac9487cd17fc147aca4fa6fcf635643"
+    },
+    {
+      "source": "plugins/dev-team/agents/react-reactivity-review.md",
+      "target": "references/roles/dev-team/react-reactivity-review.md",
+      "source_sha256": "2145eddf2c94999f58c8631ea5d2c7a27378c2a379e8d9a74970583a87ac69d7",
+      "target_sha256": "0eba61e8774adf3f61432c31d18c799b12e6c63e81077b8abce1cdbafa6b83c3"
+    },
+    {
+      "source": "plugins/dev-team/agents/refactor-opportunity-review.md",
+      "target": "references/roles/dev-team/refactor-opportunity-review.md",
+      "source_sha256": "16039ab7b21ab695f8e4648e6dfe84bec8d3fc96c12604b7777fcc07093b0777",
+      "target_sha256": "6ccc698d6c63250efa183d47686fbf244953d0189c520d6b43f935cadfa4cae8"
+    },
+    {
+      "source": "plugins/dev-team/agents/security-engineer.md",
+      "target": "references/roles/dev-team/security-engineer.md",
+      "source_sha256": "eb32c54d168ce8eb41ba3ee4bb934cd678031dc3d41dceba634c1d29919a7056",
+      "target_sha256": "9ff7fb68ce3b4d4bae8abfb186b5609ceb9ee85d79eea7655c252e077479418d"
+    },
+    {
+      "source": "plugins/dev-team/agents/security-review.md",
+      "target": "references/roles/dev-team/security-review.md",
+      "source_sha256": "839e81f1d496829dc26c8328a1c9deaf23d36a86d055b3d1f2d4f7fcf18292f5",
+      "target_sha256": "650734e3c73d4c039ac600bb57fad2da90642f187f65f96a71feffbbd885a683"
+    },
+    {
+      "source": "plugins/dev-team/agents/session-analysis.md",
+      "target": "references/roles/dev-team/session-analysis.md",
+      "source_sha256": "89db72f756f75d7188652ea2af1ed26c4a8938660e65437a68d957721efea0de",
+      "target_sha256": "0e62971a8db04d2f51d508e40ec058259f784fa207a508905a31fb5a3066f4eb"
+    },
+    {
+      "source": "plugins/dev-team/agents/software-engineer.md",
+      "target": "references/roles/dev-team/software-engineer.md",
+      "source_sha256": "c90d86b63183f8a6257288e1b293b16c30a999e15556227592d11446caf86f97",
+      "target_sha256": "5e71417e0333c90b41cd28ef193c32464c2b21d2a98be713f4b92eded9b892c6"
+    },
+    {
+      "source": "plugins/dev-team/agents/spec-compliance-review.md",
+      "target": "references/roles/dev-team/spec-compliance-review.md",
+      "source_sha256": "1002f1f164902ba3e19177f36f6030fb50f8b6f33f837c297e344b44f607018f",
+      "target_sha256": "3bd0955e9a5febfc689e40ac56128abb011e24eca18087770ca22f4c71d587ea"
+    },
+    {
+      "source": "plugins/dev-team/agents/spec-reviewer.md",
+      "target": "references/roles/dev-team/spec-reviewer.md",
+      "source_sha256": "333c4d349849e53dc2c1a79f8eeb1f3f304a7d3bd1bca33f534de2c4f3d080b7",
+      "target_sha256": "597df18385b79d467c065c519ca30ad3b81d5f233adef8f94ce9017b224e4bc9"
+    },
+    {
+      "source": "plugins/dev-team/agents/sql-review.md",
+      "target": "references/roles/dev-team/sql-review.md",
+      "source_sha256": "f26e4d0c34f8ae3092a90906dc0a2eec8f8a63e221de9fc909fb2b4ac85aca50",
+      "target_sha256": "f8132c81f48814e73acdc5643dcafca573018223f4f40245c43d1aa5d8959a10"
+    },
+    {
+      "source": "plugins/dev-team/agents/structure-review.md",
+      "target": "references/roles/dev-team/structure-review.md",
+      "source_sha256": "537783f00a249dbf57cabe683f84293c7ed10bc6c50a8f4493a5a95f76bb1c49",
+      "target_sha256": "999778fbfad9fbfbce51345108521b19a247da2664b71c1ae754f4c3e1bcf320"
+    },
+    {
+      "source": "plugins/dev-team/agents/tech-writer.md",
+      "target": "references/roles/dev-team/tech-writer.md",
+      "source_sha256": "853c9d12bc52c784fdb4413a8f7d33ca9ec9a079e503001fd8e5e857bf32d235",
+      "target_sha256": "54a93a43c6af999e638dc41d065dc3e88146e90ab714572063b7a615452c6786"
+    },
+    {
+      "source": "plugins/dev-team/agents/test-review.md",
+      "target": "references/roles/dev-team/test-review.md",
+      "source_sha256": "c26e77e9b1f42076c9087e1812e7a294a82bc1afd7ffe974b9fe9cb8f7b60b4d",
+      "target_sha256": "6660a6555d5ae6ddb608fb652f7fdc8bba0b524966b155905105bc9f064ad8ac"
+    },
+    {
+      "source": "plugins/dev-team/agents/test-smell-review.md",
+      "target": "references/roles/dev-team/test-smell-review.md",
+      "source_sha256": "2616b9cc6a95066db837681e3a74bf38cd5782f1bed6314f8b83dd28535eeaaa",
+      "target_sha256": "dd1bcebe670708c4623eadae632d596a8a113869d3033be99acb6fe548d3178a"
+    },
+    {
+      "source": "plugins/dev-team/agents/token-efficiency-review.md",
+      "target": "references/roles/dev-team/token-efficiency-review.md",
+      "source_sha256": "8729c925c19564cbf4413fa99e46554246496b20b17612d5668ff0a74423a7f4",
+      "target_sha256": "9cf874cf4c3b75c6fe054654d6695beb25bad734c52d5e90dca778607f1c8772"
+    },
+    {
+      "source": "plugins/dev-team/agents/ui-ux-designer.md",
+      "target": "references/roles/dev-team/ui-ux-designer.md",
+      "source_sha256": "4a14835ec7f0809b51f73debc9d70e71dbf7d2f6e060c265ab7d620ec1b2a4eb",
+      "target_sha256": "cadf13cafd468556e81f77acf32878b2d3f810be1612572dbe9f502d45e2e93f"
+    },
+    {
+      "source": "plugins/dev-team/agents/vue-reactivity-review.md",
+      "target": "references/roles/dev-team/vue-reactivity-review.md",
+      "source_sha256": "e5592cee21c79d668505f30adc536bda12b661170870a06fad1e317aff6af1fe",
+      "target_sha256": "5f64568ecad39b7b55cfc21f2fe2878e713afa5de7d21c80e8e2ef577e106140"
+    },
+    {
+      "source": "plugins/marketplace-dev/agents/plugin-best-practices-review.md",
+      "target": "references/roles/marketplace-dev/plugin-best-practices-review.md",
+      "source_sha256": "4118e2b38a69154c1d81e44172781c8780db2df2c787ad748099c8232d5eb5a3",
+      "target_sha256": "8b1f696676db182d202d677e0c4d9db73b5d2993617eea21bb84c34f80401eec"
+    },
+    {
+      "source": "plugins/security-assessment/agents/authorization-logic-review.md",
+      "target": "references/roles/security-assessment/authorization-logic-review.md",
+      "source_sha256": "085786708f1455025ba11d673d0f5255f0a288f3b22b30930994f919041586aa",
+      "target_sha256": "7877f38211873b073457c4707a38368d8c746b38c7bc65ba1411e573c396d643"
+    },
+    {
+      "source": "plugins/security-assessment/agents/business-logic-domain-review.md",
+      "target": "references/roles/security-assessment/business-logic-domain-review.md",
+      "source_sha256": "8a993be96bea8f29e4899ee8ab23e23ceedb736a5c4127d3e6406958e32a4a71",
+      "target_sha256": "8a0578e2494e15922504fa787db87c808f8b0e0da946fb28e3adf47163a82d36"
+    },
+    {
+      "source": "plugins/security-assessment/agents/compliance-edge-annotator.md",
+      "target": "references/roles/security-assessment/compliance-edge-annotator.md",
+      "source_sha256": "9f6cd5b1fc628c7ddac519f5b91dca1e06604449113c97a54cfd019751286f6c",
+      "target_sha256": "473b3cc416a06d17758fdc79ae2fa6dab97154972851766456a3c8c48e7670f7"
+    },
+    {
+      "source": "plugins/security-assessment/agents/cross-repo-synthesizer.md",
+      "target": "references/roles/security-assessment/cross-repo-synthesizer.md",
+      "source_sha256": "17d97cea1b94de8efc30f46138163e47ade8db6c447f43634e502099c41cc0a9",
+      "target_sha256": "78cc0ab34b774030ff249cf67fb231cf9c0b557ce8043367f63fd9406a74c865"
+    },
+    {
+      "source": "plugins/security-assessment/agents/deep-code-reasoning.md",
+      "target": "references/roles/security-assessment/deep-code-reasoning.md",
+      "source_sha256": "4ff201e9bacd363ff82bc6e66ef3f005d2e060fe66530c3e2c83950cc1553936",
+      "target_sha256": "fd2daad5797db857c409bfe37807918a8360f39da1c46e42a653c4abef12c115"
+    },
+    {
+      "source": "plugins/security-assessment/agents/exec-report-generator.md",
+      "target": "references/roles/security-assessment/exec-report-generator.md",
+      "source_sha256": "5ca95bcf34326b13e2db4973a4e86cbaea28d60a8b38787c2b301730fb606fa9",
+      "target_sha256": "e645639e744b6fc4e9a79df0ffad94077767853ab134ffbc47c40c38675a0e14"
+    },
+    {
+      "source": "plugins/security-assessment/agents/fp-reduction.md",
+      "target": "references/roles/security-assessment/fp-reduction.md",
+      "source_sha256": "5830926e6f2100c72b05ed171839a51a545d0314feeab75a2bcb74844089e0c4",
+      "target_sha256": "c3c4ce0be5a09f17637d1e88000bddf6f9c036b48115f2a4448055702563e35b"
+    },
+    {
+      "source": "plugins/security-assessment/agents/recon-driven-scan.md",
+      "target": "references/roles/security-assessment/recon-driven-scan.md",
+      "source_sha256": "4b780d7205c84c4639c1c32e3c4abbdcadfb6abe613795af84674dc9c2eb674c",
+      "target_sha256": "bb40cd289be23c6ceb7acdb4f80742f2ad41840eee39193dce9dffcd4b65b20c"
+    },
+    {
+      "source": "plugins/security-assessment/agents/redteam-evasion-analyzer.md",
+      "target": "references/roles/security-assessment/redteam-evasion-analyzer.md",
+      "source_sha256": "ced8cf4f475620a6edc44d1eb70ec886659c59ee118962547b1391f8474d1549",
+      "target_sha256": "6bffa262c89e0cd6062bb8576a7d1cdea36c422bbcdc2d9ce89348979ea9df2b"
+    },
+    {
+      "source": "plugins/security-assessment/agents/redteam-extraction-analyzer.md",
+      "target": "references/roles/security-assessment/redteam-extraction-analyzer.md",
+      "source_sha256": "e026c5c3105cb228b2116f0406b941edd37eaaaf09e2f06c4aadc3792ebdfc3e",
+      "target_sha256": "f19b14bb1c093afe787ab142b5ee76f4f63c425877156f996ed983c34a148f4f"
+    },
+    {
+      "source": "plugins/security-assessment/agents/redteam-recon-analyzer.md",
+      "target": "references/roles/security-assessment/redteam-recon-analyzer.md",
+      "source_sha256": "d2a312d6da393ea4b951ec0cdce1c9e1ede98de160e90beb04a5ee98c1cdddc1",
+      "target_sha256": "1abe049e346964209da9800abcf7b751ac7f7665df4ace2876b5efc5ce6394f9"
+    },
+    {
+      "source": "plugins/security-assessment/agents/redteam-report-generator.md",
+      "target": "references/roles/security-assessment/redteam-report-generator.md",
+      "source_sha256": "d78fe71624e7fe77a001002c4c720f9948ecd54af4bf6a4d1ceffc08d5118e55",
+      "target_sha256": "2ec7a62b67c9582e646f118560ce6309db5766b1af5a7920bc184b9ddf86bc8f"
+    },
+    {
+      "source": "plugins/security-assessment/agents/tool-finding-narrative-annotator.md",
+      "target": "references/roles/security-assessment/tool-finding-narrative-annotator.md",
+      "source_sha256": "40ef8d9acabf7f17848d3660218df76e2c15e7c9637f8138886dca58ff9b88b1",
+      "target_sha256": "1d24e3c1d2c7549a60bacf2b9a9673d1810fb01c0c608bc2961f5304a8fe7a6d"
+    }
+  ],
+  "port_version": "0.2.1",
+  "validated_date": "2026-11-18",
+  "additional_native_revisions": [
+    "dev-team:long-eval",
+    "dev-team:orchestration-benchmark",
+    "dev-team:agent-eval"
+  ],
+  "packaging_validated_date": "2026-11-19"
+}

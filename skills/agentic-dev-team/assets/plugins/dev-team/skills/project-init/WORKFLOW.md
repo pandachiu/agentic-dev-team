@@ -1,0 +1,8 @@
+---
+name: project-init
+description: "Get a repository ready for the dev-team toolchain in one command \u2014 detect the tech stack (JS/TS, Python, C#, Java), inventory the static-analysis tools the project already has, confirm a plan, and install only what's missing, repo-level. This is the canonical source of truth for tech-stack detection and toolchain installation \u2014 NOT dev-team-specific config (CLAUDE.md generation, agent template activation, PostToolUse hooks, the generated `/pr` command all live in `/setup`, which invokes this skill first for the stack signal). Also installs the detection-gated capability tools other skills depend on \u2014 semgrep, Playwright + Chromium, adr, gh, and the docker scanners (hadolint/trivy/grype). For JavaScript it scaffolds a new project with ES modules, functional style, prettier, oxlint, editorconfig, vitest, and gitignore. Use this skill whenever the user wants to start a new JS project, scaffold a Node.js app, create a new package, bootstrap a JavaScript repo, or says things like \"init a new project\", \"set up a JS project\", \"create a new node app\", \"start a new frontend project\", or \"bootstrap a new package\". Also trigger when the user says \"set up my project's toolchain\", \"install the linters for this repo\", \"get this repo ready for the plugin\", or asks to add standard tooling (linting, formatting, testing) to a new or existing project in any supported language."
+---
+
+# project-init
+
+Read the [canonical Codex workflow](../../../../../references/workflows/dev-team/project-init.md) and follow the pack runtime contract. This compatibility path preserves resource discovery; it is not a separately installed skill or agent.

@@ -1,0 +1,204 @@
+# Workflow: dev-team:ubiquitous-language
+
+Source: [plugins/dev-team/skills/ubiquitous-language/SKILL.md](https://github.com/bdfinst/agentic-dev-team/blob/b60821654a4396b0dc927706d82fde2eebbcb2c4/plugins/dev-team/skills/ubiquitous-language/SKILL.md). Source SHA-256: `49a6348f62636bf84d1bd255457d5a9fe66aa5ef797bb2664e0a2448ed1428db`.
+
+Read and apply the [Codex runtime contract](../../codex-runtime.md) before this reference. Invoke through `$agentic-dev-team dev-team:ubiquitous-language [arguments]`. Treat route names as catalogue entries, not shell commands or pretend Skill tools.
+
+Arguments: `[path-to-source-root]`. Component: `assets/plugins/dev-team`.
+
+Resolve `<PACK>` from the installed gateway's directory. Run packaged helpers through `adt.py run-helper <namespace> <relative-script> -- <args>` so component/project/pack roots and the native subprocess bridge are set. Do not assume environment variables are already exported. Read a helper's `--help` before its first use.
+
+Original resource directory: `assets/plugins/dev-team/skills/ubiquitous-language/` beneath `<PACK>`. Plain `references/` paths resolve there. Plain component `knowledge/` and `hooks/` paths resolve under `assets/plugins/dev-team/`; resolve a `scripts/` path against the original resource directory first, then the component root, then `assets/upstream/`, using the actual existing file. Fully qualified paths remain explicit.
+
+# Ubiquitous Language
+
+Produces a queryable per-concept glossary at `.plans/domain/`. Each concept gets its own file (one-sentence definition, classification, related terms). The glossary feeds `domain-review` as classification ground truth — run this skill before `domain-review` for sharper findings.
+
+**This skill never modifies source files.** It writes only to `.plans/domain/` and `.plans/domain-language-plan.md`.
+
+---
+
+## Announce on start
+
+"Running ubiquitous-language. Gathering domain signals from `$ARGUMENTS` (or cwd if empty). I'll apply a four-gate filter and write one file per approved business concept to `.plans/domain/`. Existing files are append-mostly — previous definitions are preserved."
+
+---
+
+## Phase 1: Gather signals (grep-based, no build required)
+
+Run the colocated gather script. It collects raw candidates; it does not decide what is domain language (that is Phase 3's job).
+
+```bash
+python3 .codex/skills/ubiquitous-language/scripts/collect_domain_signals.py "$ARGUMENTS"
+```
+
+The script writes to `.plans/raw/domain-language/`:
+
+- `class-names.txt` — PascalCase class/struct/record/interface names from domain and application layers
+- `enum-values.txt` — enum declarations with their values
+- `domain-events.txt` — type names ending in `Created`, `Updated`, `Submitted`, `Approved`, `Cancelled`, `Rejected`, `Completed`, `Failed`, `Requested`
+- `bdd-names.txt` — BDD scenario and step names from `.feature` files (`Given_`, `When_`, `Then_`, `Should_`)
+- `validator-rules.txt` — validation rule method names and error messages
+- `interface-names.txt` — interface/protocol names from domain and application layers
+
+If the script is unavailable, gather manually using `Grep` with the patterns documented in the script's comments.
+
+**Graph-assisted disambiguation.** Prefer CodeGraph/Repowise over more `Grep` passes to check a candidate term's actual call sites and surrounding context when the raw signal is ambiguous (e.g. a name that could be a technical or a business concept, or two near-duplicate names that might be the same concept under different spellings). This is a supplement to Phase 1's grep-based collection, not a replacement — the collector script output is still the primary candidate source. See [`knowledge/codegraph-vs-graphify.md`](../../../assets/plugins/dev-team/knowledge/codegraph-vs-graphify.md) for tool selection and the fallback contract.
+
+---
+
+## Phase 2: Load existing glossary (if present)
+
+Check for `.plans/domain/_index.md`. If it exists, read the current term list so new terms can be diffed against what already exists. Do not regenerate files for terms already in the glossary unless the definition is missing or clearly wrong.
+
+---
+
+## Phase 3: Apply the four-gate filter
+
+For each candidate term from Phase 1, apply all four gates. Promote only terms that pass all four.
+
+| Gate | Question | Fail condition |
+| --- | --- | --- |
+| 1. Business concept | Would a domain expert (not a developer) recognize this term as part of the business vocabulary? | Pure technical terms: `Repository`, `Controller`, `Factory`, `Builder`, `Manager`, `Handler`, `Util`, `Helper`, `Config`, `Base`, `Abstract` |
+| 2. Non-generic | Does the name carry specific business meaning beyond "thing that does stuff"? | Single-word generics: `Item`, `Data`, `Info`, `Record`, `Object`, `Entity`, `Model` (unless qualified: `OrderLineItem` passes) |
+| 3. Appears in ≥2 signal sources | Is the term used in at least two different signal types (e.g., class name AND BDD scenario name)? | Terms that appear only once in a single file with no corroborating evidence |
+| 4. Domain expert would recognize it | Would a domain expert, reading only the name, understand roughly what it refers to? | Portmanteaus, internal jargon, or abbreviations not explainable without context |
+
+When in doubt on gate 3, lean toward including the term — false positives are cheap (the user can remove a file); false negatives mean silent glossary gaps.
+
+---
+
+## Phase 4: Write concept files
+
+For each approved term, write (or update) `.plans/domain/<Concept>.md` using this format:
+
+```markdown
+---
+classification: Aggregate | Entity | Value Object | Domain Event | Domain Service | Policy | Concept
+context: <bounded context name, if multi-context repo>
+---
+
+# <ConceptName>
+
+<One to two sentence definition in plain business language. Avoid technical terms.>
+
+## Lifecycle / State Transitions
+<!-- Optional: fill in during interview phase or when state-transition signals are present -->
+
+## Invariants
+<!-- Optional: business rules that must always hold for this concept -->
+
+## Related
+<!-- Optional: link to related concepts -->
+- [[RelatedConcept]]
+
+## Avoid
+<!-- Optional: synonyms the codebase uses that should be consolidated to this term -->
+- `PurchaseOrder` (use `Order` instead)
+
+## Sources
+<!-- Optional: where this definition came from -->
+```
+
+**Append-mostly**: if the file already exists, preserve existing content. Add new sections; do not overwrite human-curated definitions. Update only if the existing definition is blank or contradicted by new evidence.
+
+---
+
+## Phase 5: Regenerate index
+
+After writing all concept files, regenerate `.plans/domain/_index.md`:
+
+```markdown
+# Domain Glossary Index
+
+_Last updated: <date>_
+
+## Aggregates
+- Order (source reference `Order.md`; resolve before use)
+- Payment (source reference `Payment.md`; resolve before use)
+
+## Entities
+- OrderLine (source reference `OrderLine.md`; resolve before use)
+
+## Value Objects
+- Money (source reference `Money.md`; resolve before use)
+- Address (source reference `Address.md`; resolve before use)
+
+## Domain Events
+- OrderSubmitted (source reference `OrderSubmitted.md`; resolve before use)
+
+## Domain Services
+- PricingPolicy (source reference `PricingPolicy.md`; resolve before use)
+
+## Concepts
+- FulfillmentWindow (source reference `FulfillmentWindow.md`; resolve before use)
+```
+
+Preserve human-curated categorical structure if it exists. Only the term links are auto-maintained; section headings and ordering are owned by the human.
+
+---
+
+## Phase 6: Optional interview (interactive sessions only)
+
+If running interactively (not in a non-interactive CI context), ask: "Would you like to interview to refine definitions and capture behavior (state transitions, invariants, synonyms to avoid)? This usually takes 5-10 minutes."
+
+If yes, for each aggregate and entity in the glossary:
+
+1. Ask: "How would you describe `<Term>` to a new team member in one sentence?"
+2. Ask: "What states can a `<Term>` be in? What triggers transitions between them?"
+3. Ask: "What must always be true about a `<Term>` (invariants)?"
+4. Ask: "Are there other names in the codebase for `<Term>` that we should consolidate?"
+
+Update the concept files with answers. Record the interview transcript in `.plans/domain-language-plan.md`.
+
+---
+
+## Output
+
+Write a run summary to `.plans/domain-language-plan.md`:
+
+```markdown
+# Domain Language — Run Summary
+
+**Date**: <date>
+**Scope**: <path>
+**Mode**: grep-fallback | roslyn (if available)
+
+## New concepts written
+- `Payment` (Aggregate) — new
+- `Money` (Value Object) — new
+
+## Updated concepts
+- `Order` (Aggregate) — added Invariants section
+
+## Skipped (already current)
+- `Customer` — definition present, no changes
+
+## Filtered out
+- `Repository` — gate 1 fail (technical term)
+- `Data` — gate 2 fail (generic)
+
+## Open questions
+- Is `Transaction` the same concept as `Payment`? Found both in codebase.
+
+## Interview transcript
+<!-- appended if Phase 6 ran -->
+```
+
+Tell the user: "Glossary written to `.plans/domain/`. Run `dev-team:code-review` or `domain-review` for domain boundary analysis using these terms as ground truth."
+
+---
+
+## Integration
+
+- **[Domain Analysis](domain-analysis.md)** — run domain-analysis after this skill to get architectural coupling findings annotated with canonical terms
+- **[Domain-Driven Design](domain-driven-design.md)** — use the glossary as input when designing bounded contexts or aggregate boundaries
+- **[Specs](specs.md)** — when writing BDD scenarios, pull term names from `.plans/domain/` to ensure scenario language matches the glossary
+
+## Documentation style
+
+Prose you write follows [`${ADT_COMPONENT_ROOT}/knowledge/documentation-style.md`](../../../assets/plugins/dev-team/knowledge/documentation-style.md) (Whole-file load: short):
+
+- Follow the Google Developer Documentation Style Guide.
+- Use ASD-STE100-derived precision rules.
+- Apply Zinsser's four principles: clarity, simplicity, brevity, and humanity.

@@ -1,0 +1,63 @@
+{
+  "version": "0.8.3",
+  "based_on": "saved private v0.8.2 release pluginrel_6b02cbbdf0d881919800c7387c81a661",
+  "source_upstream": "b60821654a4396b0dc927706d82fde2eebbcb2c4",
+  "scope": [
+    "Explicit same-run budget extend for an exhausted completed build in verifying",
+    "Exactly one additional revision up to 5 with pinned run/source/base/branch/budget/cycle, reason and caller-attested approval",
+    "Preserve phase, source, plan and evidence; existing amendment/repair rules retain fresh review and acceptance requirements",
+    "Add bounded budget recovery regressions and align flow CLI and gateway version reporting"
+  ],
+  "tests": {
+    "flow": {
+      "command": "python3 -B -m unittest -v test_adt_flow",
+      "tests": 31,
+      "seconds": 57.186,
+      "result": "PASS"
+    },
+    "amendment_resubmission": {
+      "command": "python3 -B -m unittest -v test_amendment_resubmission",
+      "tests": 11,
+      "seconds": 0.013,
+      "result": "PASS"
+    },
+    "budget": {
+      "command": "python3 -B -m unittest -v test_adt_budget",
+      "tests": 5,
+      "seconds": 16.906,
+      "result": "PASS"
+    },
+    "distinct_test_cases": 47,
+    "independent_concurrency_repair_probe": {
+      "result": "PASS",
+      "details": "Two simultaneous identical extension requests produce one success and one stale-decision rejection; evidence is preserved; supported unchanged-plan repair starts cycle 4 and invalidates current implementation receipts."
+    },
+    "independent_review": {
+      "result": "No actionable findings",
+      "scope": "Complete source/docs/test diff with surrounding lock, snapshot, receipt, amendment and repair paths; gateway version literal separately reviewed"
+    },
+    "package_structure": "PASS: all 1174 original files retained; new regression file only; metadata preserved except version; hooks unchanged; documentation links, JSON, YAML and changed Python AST valid",
+    "live_talkdesk_resumption": "not executed",
+    "codex_desktop_installation": "not executed in the user desktop environment",
+    "gateway_version": {
+      "command": "python3 -B skills/agentic-dev-team/scripts/adt.py version",
+      "version": "0.8.3",
+      "result": "PASS"
+    }
+  },
+  "compatibility": {
+    "adt_flow_schema": "unchanged (2), optional bounded budget_extensions audit list",
+    "risk_classifier": "unchanged",
+    "default_max_revisions": 2,
+    "absolute_max_revisions": 5,
+    "existing_files_removed": false,
+    "scanner_contract": "unchanged and outside this release",
+    "unrelated_workflows_and_hooks": "retained byte for byte"
+  },
+  "limits": [
+    "Approval notes and agent identities are caller-attested, not cryptographically authenticated.",
+    "Installation does not extend a live run, approve an amendment or resume application work.",
+    "The scanner correction and fresh Talkdesk verification remain outstanding.",
+    "Only the affected flow, amendment and budget tests were rerun; unrelated suites retain their prior release evidence."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "codex-adaptation-1",
+  "description": "Codex custom-agent TOML and portable role resource contract. Model IDs inherit from the host unless explicitly selected.",
+  "fields": {
+    "name": {"required": true, "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"},
+    "description": {"required": true, "type": "string"},
+    "developer_instructions": {"required_for": "toml", "type": "string"},
+    "model": {"type": "string", "note": "Actual native model ID or omit; no Claude aliases."},
+    "model_reasoning_effort": {"type": "string", "note": "Use values supported by the selected model and host."},
+    "sandbox_mode": {"type": "string", "enum": ["read-only", "workspace-write", "danger-full-access"]}
+  },
+  "sources": ["https://learn.chatgpt.com/docs/agent-configuration/subagents", "https://learn.chatgpt.com/docs/build-skills"]
+}

@@ -1,0 +1,4 @@
+{
+  "hooks": {},
+  "_comment": "Component hooks are not installed directly. Use the outer Codex hook adapter and supported host events."
+}

@@ -1,0 +1,333 @@
+# dev-team:build, procedure part 1
+
+## Codex-specific execution adjustments
+
+Use actual session authorisation for the planned actions. Never infer approval from process interactivity. A request to plan or review does not authorise implementation, publication or merge. Explicit authorised implementation should proceed without redundant confirmations.
+
+For isolated workers, create a native Git worktree at the recorded local base commit and pass its absolute path to the worker. No provider-specific baseRef setting is used. Preserve uncommitted plan/spec inputs explicitly. Reconcile only completed independent branches and run the actual combined checks before the next wave.
+
+Native gates consume actual completed check results and review attestations tied to the same snapshot via adt_runtime.py. A hand-written legacy .pr-review-passed marker cannot satisfy the native gate. Record required roles with their real agent IDs and report files; unavailable independent review remains incomplete.
+
+Execute each selected gate check through `python3 <PACK>/scripts/adt_runtime.py --repo <repo> check run <name> --timeout 300 -- <argv...>` so the result, exit code and snapshot are actually recorded. A passing test mentioned only in prose is not a native gate receipt. Record independent results with `review record --mode independent`; default single-agent records cannot satisfy an independent-role requirement.
+
+# Build
+
+Role: orchestrator. This command implements an approved plan — it does not create plans or specs.
+
+You have been invoked with the `dev-team:build` command.
+
+## Orchestrator constraints
+
+**MUST — confirm agent-dispatch capability before any review-agent dispatch (issue #1461).** This skill dispatches review agents at four points: Step 3 (`spec-compliance-review` acceptance-criteria gate), sub-step 4 (per-step review checkpoint for `complex` steps), sub-step 6 (slice review checkpoint), and Step 7.6 (`acceptance-examiner` dispatch). Before any of those dispatches, you MUST confirm the native agent dispatch tool is actually present and available in your current toolset. If it is not: **STOP** at that point — do not self-apply the reviewer's checklist inline as a substitute for independent dispatch, and do not mark the gate/checkpoint passed on that basis. Report to the user/operator plainly: this review checkpoint cannot run in this environment because no agent-dispatch capability (native agent dispatch tool) is available; name exactly what's missing; and state that the build cannot proceed past this gate (nor reach the Step 6 `dev-team:code-review` backstop, which independently enforces the same rule) until it is run from a session with that capability. This is a hard requirement, not a preference.
+
+1. **Follow the plan exactly.** If the plan is wrong, stop and ask the user — do not deviate silently.
+2. **Every step is small per-behavior batches, one agent.** The cadence is **Code-First Small Batches** — each behavior follows IMPLEMENT → TEST → REFACTOR (the statistically separated winner of the workflow experiments; `docs/experiments/RECOMMENDATIONS.md` Rec 3). There is no cadence to resolve and no per-plan opt-in (ADR 0017) — Code-First Small Batches is the only cycle a step follows. One agent writes the code, the test, and the refactor for a unit of work; the refactor runs on **every** green — never deferred to an end-of-build pass, never skipped, never made conditional on task size or complexity (Rec 4); tests are frozen during REFACTOR; and big-batch shapes are prohibited — never all the code then all the tests, never all the tests then all the code.
+3. **Incremental.** Each step must leave the codebase in a working, committable state.
+4. **Verification evidence required.** Paste fresh test output before claiming a step is done.
+5. **Review checkpoints (granularity scales with complexity).** Run inline review (static self-heal pass first, then spec-compliance, then quality agents) per step for `complex` steps; batch `standard`/`trivial` steps into one review at the slice boundary. When `~/.codex/telemetry.json` consent is enabled (and `DEV_TEAM_REVIEW_VALUE` is not `off`), record each checkpoint's find/fix/no-op outcome to `.codex/metrics/review-value.jsonl`. The final `dev-team:code-review` is the backstop.
+6. **Be concise.** Report step status and verification evidence, no narration.
+7. **Diagnose before retry.** When any bash command run during the build fails (a script, a test run, a build-tooling invocation), read the exit code and error text and state a one-line cause hypothesis before correcting and re-issuing it. Never re-run a failed command unmodified. If the shallow diagnosis reveals a real defect rather than a shell-level mistake (bad path, typo, missing arg), escalate to Systematic Debugging per the Escalation section below.
+
+## Parse Arguments
+
+Arguments: $ARGUMENTS
+
+- `--plan <path>`: Path to the plan file. If omitted, search `plans/` for the most recently modified plan with status `approved`.
+- `--yes`: explicit preapproval the build's approval gates (steps 2 and 3) without prompting (non-interactive opt-in).
+- `--backstop-review=skip`: Suppress **only** Step 6's backstop `dev-team:code-review` (#1962). Legal **only** when the caller has its own review pass over a diff that strictly contains this build's — an enclosing orchestrator's end-of-phase review loop, not a human running `dev-team:build` directly. Default **off**: an unflagged `dev-team:build` runs Step 6 exactly as before. Everything else is untouched — the inline checkpoints (sub-steps 4/6), the full-suite run (Step 5), runtime verification (4.9), invariants (4.10), and the Farley Score (Step 7) all still run, so this narrows one duplicated layer rather than trading review for speed. When set, print an audit line into the build output naming the enclosing reviewer: `Step-6 backstop review skipped (--backstop-review=skip) — enclosing reviewer: <name>.` Never set it on a `dev-team:build` whose diff nothing else reviews.
+- `--candidates N`: **experimental**. Applies only to steps whose `**Complexity**` is `complex`; N is between 1 and 8, and 1 is the unchanged build. The `--max-cost-usd` cap bounds candidate dispatch spend, not screening, and the skill checks it between batches, so one batch may overrun it. The cap bounds one step; a wave of W speculative steps may spend up to W times the cap, where W is their count. With N ≥ 2, `--jobs` greater than 1 is rejected (exit 2); set `DEV_TEAM_MAX_PARALLEL_BUILDS` for wave fan-out. The procedure is in [`skills/speculative-build/SKILL.md`](../speculative-build.md).
+- `--max-cost-usd X`: Required with N ≥ 2, and rejected otherwise (exit 2). The step's cost cap in dollars.
+
+Validate the speculative flags before Step 0. Pass each raw value with the `=` form, so a value that begins with `-` reaches the validator instead of argparse. Omit a flag the user did not pass from the command below. Single-quote each raw value. If a raw value contains a single quote, stop before running the validator and print `--candidates, --max-cost-usd and --jobs values must not contain a single quote`. Before Step 0, also confirm the native agent dispatch tool is available, as the Orchestrator constraints require.
+
+```bash
+python3 "${ADT_COMPONENT_ROOT}/scripts/build_candidates.py" validate-flags --candidates='<raw>' --max-cost-usd='<raw>' --jobs='<raw>'
+```
+
+On exit 2, print stderr and stop. When speculative dispatch is requested, verify the explicit worker base SHA, bounded candidate count and trustworthy current cost records before launching anything. If a monetary cap cannot be enforced from available cost data, report that prerequisite and do not dispatch the candidates.
+
+When `"speculative": true`, print this line after Step 1 finds the plan:
+
+`speculative dispatch: <n> complex step(s) will use <N> candidates under a $<X> cap; other steps run as normal`
+
+Count n as the steps in the plan whose `**Complexity**` is `complex`. When n is 0, print `speculative dispatch: no complex steps in this plan; --candidates has no effect` instead.
+
+**Authorisation.** Use explicit user authorisation for the requested scope. An unattended process never grants approval or permission to bypass a failed gate.
+
+## Steps
+
+### 0. Context loading
+
+Invoke the [Context Loading Protocol](../context-loading-protocol.md) at the start of this task. It decides which agents and skills to load for the current phase, and sets the context budget before any implementation work begins. This is a lightweight read — it does not add agents to context; it decides the load order so context stays under the 40% ceiling throughout the build.
+
+### 1. Find the plan
+
+If `--plan` was provided, read that file. Otherwise, search `plans/` for `.md` files and find the most recently modified one with `**Status**: approved`. If no approved plan is found, tell the user: "No approved plan found. Run `dev-team:plan` first, then approve it." When the Parse Arguments validation reported `"speculative": true`, print the `speculative dispatch:` line defined there once the plan is found.
+
+### 1.5. JS project bootstrap gate (v0.8 Codex safety override)
+
+**Do not bootstrap from keyword detection.** The original Claude procedure treated a mention of `node`, `npm` or `.js` plus a missing root `package.json` as grounds to initialise a JS project. That is a false positive for a PHP runtime upgrade which inspects obsolete Node wrappers. **The v0.8 Codex interpretation below replaces that heuristic.**
+
+1. Determine the actual *requested deliverable* and repository type from the approved plan and the inspected source. A reference to Node tooling, npm wrappers or a language name does not mean the user requested a new JS project.
+2. For an existing application/repository (including PHP services), use its present toolchain and manifests. Check relevant subdirectories before concluding that a JS manifest is absent. Never create a root `package.json`, scaffold application files or invoke `project-init` merely to satisfy an incidental Node mention.
+3. Invoke `project-init` **only** if the task explicitly authorises creation of a new JS/TS project, the required project scaffold is genuinely missing, and the approved plan accounts for those files and verification. Otherwise skip bootstrap or report a missing prerequisite.
+4. Treat any bootstrap-induced file additions as source edits requiring normal approved scope and fresh verification. Unapproved scaffold changes are a scope violation, not an acceptable shortcut.
+
+This guard prevents the Storage-reported Node-bootstrap false positive without silently changing genuine JS project creation tasks.
+
+### 2. Verify plan status
+
+Read the plan file. If the status is not `approved`:
+
+- **Interactive** → ask the user: "This plan has status '<status>'. Approve it before building, or continue anyway?"
+
+Either path appends an `approval` entry to `.codex/metrics/config-changelog.jsonl` per the
+[human-oversight-protocol § Audit trail](../human-oversight-protocol.md#audit-trail)
+schema — `proposed` states the plan status being approved, `evidence_shown` points at
+the plan file, `risks_surfaced` is `[]` unless the plan's status itself signals a risk
+(e.g. resuming an `in-progress` plan). The non-interactive path writes the same three
+fields; `description` names the bypass trigger.
+
+### 3. Verify acceptance criteria (gate)
+
+**Dispatch-capability gate (re-confirm here — issue #1461).** Before dispatching `spec-compliance-review` below, re-verify the native agent dispatch tool is present. If it is not, STOP per the Orchestrator constraints above — do not self-verify the criteria inline; report the missing capability and halt before implementation begins.
+
+Before implementation begins, dispatch the `spec-compliance-review` agent (by the selected role prompt) in **criteria verification mode**: pass it the plan's acceptance criteria and per-step test expectations, and ask it to evaluate the criteria themselves (see below) rather than a diff.
+
+The reviewer evaluates each criterion for:
+
+- **Specificity**: Could two developers independently verify this criterion and agree on pass/fail?
+- **Testability**: Can this criterion be validated with a test or observable output?
+- **Completeness**: Are edge cases and error conditions addressed?
+
+If any criteria are flagged:
+
+1. Present the findings to the user with the reviewer's suggested improvements
+2. **Interactive** → Ask: "Revise these criteria before building, or proceed anyway?"
+   - If the user overrides, log the override in the build output and continue
+   - If the user revises, update the plan file and re-verify
+
+Whichever path is taken (proceed, revise, or override), append an `approval` entry to
+`.codex/metrics/config-changelog.jsonl` per the [human-oversight-protocol § Audit trail](../human-oversight-protocol.md#audit-trail)
+schema — `proposed` is the acceptance-criteria set under review, `evidence_shown`
+points at the plan file (and, for an interactive override, the reviewer's findings if
+written to `.codex/memory/`), and `risks_surfaced` lists the flagged criteria (`[]` if none
+were flagged). An interactive `override` (user overrides the reviewer's findings) is
+logged as `type: "override"` instead, with `proposed` recording the reviewer's
+flagged concern and `description` recording the user's decision to proceed anyway.
+
+### 4. Implement each step
+
+Work the plan **wave by wave** (the plan's `## Parallelization` section, derived by `scripts/plan_waves.py`). Within a wave, independent slices may build concurrently; across waves a barrier holds the next wave until the current one reconciles green.
+
+**Native worktree base.** Resolve and record the caller's local HEAD SHA before dispatch. Create each Git worktree at that explicit SHA, with a distinct branch/path; copy only the approved uncommitted plan/spec inputs if required and record their digests. Verify the resulting worker HEAD before editing. No provider-specific baseRef configuration is used.
+
+**Resolve the wave schedule and concurrency first:**
+
+```bash
+python3 "${ADT_COMPONENT_ROOT}/scripts/build_wave.py" <plan-file>          # ordered waves + members
+python3 "${ADT_COMPONENT_ROOT}/scripts/build_jobs.py" --wave-width <W> [--jobs N]  # effective concurrency
+```
+
+`build_jobs.py` resolves `min(--jobs, DEV_TEAM_MAX_PARALLEL_BUILDS, wave width)`. Parallel fan-out is **opt-in**: when neither `--jobs` nor `DEV_TEAM_MAX_PARALLEL_BUILDS` is set, the **default is sequential** (effective 1) — fan-out never *saves* tokens, it trades them for wall-clock (#1515). Opt in with `--jobs N` (bounded only by wave width) or `DEV_TEAM_MAX_PARALLEL_BUILDS` (an explicit env value is honored verbatim, never re-capped); non-positive/non-integer values clamp to 1. **Sequential fallback:** when effective concurrency is **1** (the unset default, a fully-dependent plan, `--jobs 1`, or max 1), build slices one at a time in a single worktree in dependency order — **no worktree fan-out, no reconcile step** (today's behavior exactly).
+
+**Concurrent dispatch (effective concurrency > 1):**
+
+1. Dispatch each independent slice in the wave to its **own** git worktree (`a distinct Git worktree with an explicitly verified base SHA`), up to the effective concurrency. Each slice's changes stay isolated until reconcile, and each slice still runs its full per-behavior cycle and inline review gates. When two slices in the wave each hold a speculative step, dispatch those two steps one after another (see Speculative dispatch below).
+2. **Report the concrete level and cost** — name the slice count and the resulting multiplier, e.g. *"building wave 2 — 5 slices concurrently; ~5× wall-clock speedup, but burns your token budget faster — roughly 5× for 5 concurrent slices."* The cost is reported, never auto-throttled: cap it yourself with `--jobs N` or `DEV_TEAM_MAX_PARALLEL_BUILDS` if the burn rate is too high (#1170).
+3. **Barrier + reconcile** once the wave's slices finish: `build_wave_reconcile.py --into <integration> --base <ref> --test-cmd "<full suite>" <slice-branch>...` merges them order-independently and gates on the full suite before any next-wave slice starts.
+4. **Loud halt, never silent:**
+   - A **failing slice** → exit non-zero naming it, list which same-wave slices succeeded and where their (preserved) worktrees are, print the resume command, and start no next-wave slice. Resume rebuilds only the incomplete slice.
+   - A **reconcile conflict** (two same-wave diffs touch one file) → exit non-zero naming the file, pick no side, start no next-wave slice.
+
+**Slice dispatch bookkeeping (issue #865).** Before a slice's first step begins:
+
+1. **Freeze scope (opt-in only).** Check whether the plan opts into scope enforcement: `python3 ${ADT_COMPONENT_ROOT}/scripts/build_slice_scope.py enabled <plan-file>` (exit 0 = engaged). Declaring slice-level `**Files:**` alone never freezes anything — only a `**Scope enforcement:** freeze` metadata line does (Ambiguity Log Q1). When engaged **and** the dispatching slice declares `**Files:**`, run `python3 ${ADT_COMPONENT_ROOT}/scripts/build_slice_scope.py engage <plan-file> --slice <id> --hooks-dir <worktree>/.codex/hooks` — this writes `.codex/hooks/freeze-state.json` with `allowed_patterns` set to the slice's declared paths plus the fixed bookkeeping allowlist (the plan file, `.codex/memory/**`, `.codex/metrics/**`, and the AC3-exempt `.codex/metrics/verify-log.jsonl`), so `hooks/pre_tool_guard.py` blocks any Write/Edit outside that scope without also blocking `dev-team:build`'s own progress writes. The `--hooks-dir` value must point at `<worktree>/.codex/hooks`, not `<worktree>/hooks` — `hooks/pre_tool_guard.py` reads the freeze state via `hooks/lib/artifact_paths.py`'s per-repo `.codex/hooks/freeze-state.json` convention (issue #1890), and a mismatched write location means the freeze is silently never enforced. Clear it at slice completion (sub-step 5 below): `python3 ${ADT_COMPONENT_ROOT}/scripts/build_slice_scope.py clear --hooks-dir <worktree>/.codex/hooks`.
+2. **Rollback point.** When the slice declares `**Rollback point:**`, resolve the symbolic value to a concrete SHA and record it: `python3 ${ADT_COMPONENT_ROOT}/scripts/build_rollback_point.py resolve --symbolic <value> --repo <worktree> --slice-start <HEAD-at-dispatch> --wave-start <wave-start-ref> --plan-start <plan-start-ref>`, then `python3 ${ADT_COMPONENT_ROOT}/scripts/build_rollback_point.py record --path .codex/memory/build-rollback.json --slice <id> --symbolic <value> --sha <resolved-sha>`. This is the boundary a dead-end escalation (issue #864) names verbatim: "revert to `<sha>` (`<symbolic>`)" — retrieve it with the script's `get` subcommand. A slice without `Rollback point` records nothing.
+
+**Speculative dispatch (#2273).** Speculative dispatch applies to a step when Parse Arguments printed `"speculative": true` for `--candidates N` with N ≥ 2. It applies only when the step's `**Complexity**` is `complex`. For that step, follow [`skills/speculative-build/SKILL.md`](../speculative-build.md) instead of the single dispatch below. Run sub-step 3's self-verification on the merged winner first, then resume at sub-step 4's inline checkpoint on the merged winner. The skill's `## Cleanup` runs after that checkpoint passes. When two slices in one wave each hold a speculative step, dispatch those steps one after another. Every other step, and every step when N = 1, runs exactly as below.
+
+For each step within a slice, dispatch the `software-engineer` agent (by the selected role prompt) scoped to a single unit of work. Pass it its step **and the slice's Gherkin scenario(s)** — the scenarios are the behavioral contract the step's test must satisfy — plus an explicit constraint: **the design is settled; do not design.** The agent implements the step exactly as planned, one behavior at a time, per the per-behavior cycle below — it does not revisit or re-derive design decisions the plan already made. **Require its step report to state assumptions explicitly**: when the plan under-specifies a detail that doesn't rise to an escalation (exact error-message wording, an unspecified boundary condition, a choice between two equally plan-consistent shapes), the agent records the decision and its basis in the report rather than resolving it silently — `dev-team:pr`'s "Decisions & assumptions" section (`skills/pr/SKILL.md`) collects these from each step's report.
+
+**Authoring digest (#2209).** Append the step's write-time checklist to the dispatch prompt: `python3 "${ADT_COMPONENT_ROOT}/scripts/authoring_digest.py" --files <the step's planned files>` — it resolves the same `select_lenses.py` lenses the review checkpoints use and prints only their `## Authoring checklist` bullets (~500 tokens for a typical diff, empty when no lens has one). Paste the output verbatim under a `## Authoring checklist (write-time)` heading; an empty digest adds nothing. Re-use the same call for review-fix correction prompts, scoped to the files being fixed. Planned files come from the step's `**Files:**` (or the slice's); when neither is declared, skip the digest rather than guessing.
+
+Within the per-behavior mini-cycle below, repeated Write/Edit calls can race a `PostToolUse` hook that rewrites files (e.g., a formatter): an `Edit` failing on a stale `old_string` is expected to self-correct by re-`Read`ing the file before the next `Edit` attempt, not to escalate immediately.
+
+**Phase-state bookkeeping (guard input).** `dev-team:build` owns `.codex/memory/build-phase.json` as mechanical step bookkeeping: write `{"phase": "<implement|test|refactor>", "step": "<N.M>", "written_at": "<ISO8601>", "test_files_staged": [], "plan_path": "<repo-relative path of the plan file>"}` at **each** phase transition. At step completion do **not** delete the file: rewrite it with `"phase": "between-steps"`, `"step": "<next N.M>"`, a fresh `written_at`, `"test_files_staged": []` and the same `plan_path`, so a compaction between steps still restores the plan path and next step (the guards ignore any phase other than `refactor`). Clear the file only when the plan's last step completes ("cleared" = absent, empty, or `{}`); the 4-hour staleness rule still bounds a crashed run. `plan_path` lets the post-compaction re-injection hook find the active plan without globbing; the one shared reader is `hooks/lib/build_state.py`, pinned to this schema by `tests/hooks/test_build_state_contract.py`. At the **TEST → REFACTOR transition**, additionally stage the step's test files — `git add` them, including new/untracked ones — and record their paths in `test_files_staged`: the index becomes the refactor baseline the `refactor_test_freeze_guard` / `refactor_test_revert_guard` hooks enforce the tests-frozen invariant against. **Standalone-dispatch fallback:** when `software-engineer` is dispatched directly in an isolated worktree and no `dev-team:build` session is writing this record for it (the record is absent, or its `phase` is not `refactor`, at REFACTOR entry), the dispatched agent writes `.codex/memory/build-phase.json` itself before entering REFACTOR — entering REFACTOR with no phase record present silently disables the tests-frozen guard (`refactor_test_freeze_guard.py` treats an absent/non-`refactor` record as "nothing to enforce").
+
+Work each step **one behavior at a time** — never all the code then all the tests, never all the tests then all the code:
+
+1. **First phase — IMPLEMENT.** Implement exactly one behavior from the step — no cleanup, no behavior beyond what the step requires. Apply the software engineer's [Per-Edit Authoring Discipline](../../../roles/dev-team/software-engineer.md#per-edit-authoring-discipline) checklist (Surgical Changes, Simplicity First, Think Before Coding) at this phase, not deferred to review.
+
+   **Explore before editing.** Before writing the behavior's code, prefer CodeGraph/Repowise over a raw Grep/Read sweep — one call returns the relevant source plus its callers and blast radius, which is what the Per-Edit Authoring Discipline checklist needs to size the change correctly. See [`knowledge/codegraph-vs-graphify.md`](../../../../assets/plugins/dev-team/knowledge/codegraph-vs-graphify.md) for tool selection and the fallback contract.
+2. **Second phase — TEST.** Write the test covering the behavior's slice scenario, immediately after the code. Before writing a test double for this behavior, check the collaborator against `${ADT_COMPONENT_ROOT}/knowledge/internal-collaborator-doubling.md#the-three-blockers-exhaustive`'s blocker table. Run the full test suite. **Hard gate: all tests must pass — paste the passing output.** Do NOT proceed to REFACTOR without pasted passing output.
+
+   **Before each repair iteration** (here and in the review-fix loop, sub-step 4), read `${ADT_COMPONENT_ROOT}/knowledge/failure-routing.md` and classify the failing output/exit code by its regex table — deterministic pattern match only, no LLM call, no extra dispatch. Follow the matched route (inline fix / systematic-debugging / test-generation / security-engineer dispatch / human arbitration); `unclassified` falls through to the generic loop below, unchanged. A route switch spends from the same iteration budget — it never resets or raises the cap.
+
+   **2a. Repair loop on failure — failure-signature dead-end detection (issue #864).** Whichever route the classification above sends the failure down, repair it in place rather than handing back a bare failure:
+
+   - **Compute a failure signature after every repair iteration** (an edit followed by a re-run): the pair of (1) the sorted, deduplicated set of failing test identifiers, using the runner's native IDs (pytest node IDs, jest/vitest full test names, `go test` names, etc.), and (2) the error class per failing test (assertion failure vs. exception type vs. compile/collection error, e.g. `AssertionError`, `TypeError`, `SyntaxError`).
+   - **Normalize before comparing.** Strip volatile output first — timestamps, durations, memory addresses, temp paths, PIDs/ports, random seeds — so two runs identical except for that noise produce the same signature. Never compare raw output.
+   - **Track signatures as in-context iteration state** — a small per-step table (iteration → signature) held for the duration of this repair loop. This is not a `.codex/memory/` file; the durable record on dead-end is the checkpoint commit below (plus the existing `.codex/memory/build-escalation-<plan-slug>.md` record on a non-interactive halt).
+   - **Two identical consecutive signatures is a dead-end.** If iteration N+1's normalized signature equals iteration N's, stop — do not dispatch a third attempt against the unchanged signature.
+   - **A changed signature continues repair normally.** Fewer or different failing tests, or a different error class, is progress: keep repairing, and restart the dead-end comparison from the new signature. **No new iteration cap** — the review loop's 5-iteration cap (sub-step 4) is untouched; this is a no-progress cutoff, not a count cap, so a repair loop that keeps changing its signature may run as long as it keeps progressing. A route switch (per the classification above) spends from this same budget — it never resets or raises it.
+   - **On dead-end, commit a checkpoint before escalating.** Commit the current working tree as-is (no per-iteration snapshots in v1) on the working branch — **never `main`** — with a conventional message explicitly marked as a dead-end checkpoint, e.g. `chore(build): dead-end checkpoint — step <N>, <M> tests still failing`. If an earlier iteration was strictly better than the current one, name that regression in the escalation rather than reverting to it.
+   - **Escalate with the best candidate, not a bare failure**, stating all three: (a) **improved** — tests that were failing at repair start and now pass, (b) **remaining** — the current (unchanged) failing signature, (c) the **checkpoint commit ref**.
+   - **Cite the architecture-questioning rule at 3+ failed attempts.** Count every repair iteration that ended with a real edit and a re-run that failed to reach green (regardless of whether its signature changed) as one failed fix attempt. When 3 or more distinct fix attempts have failed by the time the dead-end fires, the escalation must explicitly cite [Systematic Debugging](../systematic-debugging.md)'s rule: "After 3+ failed fix attempts, question the architecture — stop patching."
+   - **This is a hard stop, matching the Escalation section below**: leave plan status unchanged and never proceed to `dev-team:pr` over the unresolved escalation. A red checkpoint commit is never presented as done.
+   - **Out of scope / unchanged**: `hooks/verify_guard.py` is not modified and continues to own the separate, syntactic case — the same verify command re-run with zero intervening edits. This repair loop fires only when edits *do* happen but the failure signature doesn't change.
+
+3. **REFACTOR (every green, never skipped).** Clean up structure, naming, duplication without changing behavior. Runs in **every** per-behavior cycle: never deferred to an end-of-build pass, never made conditional on task size or complexity (`docs/experiments/RECOMMENDATIONS.md` Rec 4 — deleting just this step erased the cadence's changeability advantage entirely). **Tests are frozen for the phase** — a refactor must never change a test (enforced by the freeze/revert guards; recovery: return to the TEST phase, change the test there, re-verify green, re-enter REFACTOR). Run tests again — they must still pass. If tests break, undo and try a smaller change. A no-op refactor (nothing worth changing, stated in one line) satisfies the phase — the mandate is the check on every green, not a diff — and any refactor made stays within the code the step touched; adjacent-file cleanups are follow-ups, not refactors.
+
+   **Self-verification, mandatory (#2107).** Before this step may be marked done (sub-step 5), also run the project's lint and type-check tools — whichever apply to its stack (`ruff`/ESLint/`tsc`/`pmd`/`dotnet build`, etc.) — when the project has them, and confirm they pass; paste the output alongside the test run. This closes a real gap the TEST phase's test-only hard gate leaves open: a green suite proves behavior, not that the REFACTOR pass above left no unused import, type error, or style violation behind — those otherwise surface only downstream, in Step 6's backstop review, after the step already reads `[x]`. Same bar `quality-gate-pipeline`'s Phase 2 ("Required Evidence") already states for every completion claim; this is that bar made explicit and mandatory at the one moment in this cadence it was previously only implied. Skip only what the project genuinely has none of (state which, in one line) — never skip because it "should still be clean."
+4. **Inline review checkpoint — granularity scales with complexity.** *Where* the checkpoint runs depends on the step's **Complexity** classification (review *depth* still scales too):
+   - **trivial**: Skip inline review. The final `dev-team:code-review` (step 6) covers all modified files.
+   - **standard**: **Defer** review to the slice boundary (sub-step 6) — do not review now. Track the step's changed files so the slice checkpoint reviews them in one batch. Per-step review on standard steps is N near-identical passes where one at slice end largely does the same work, and the final `dev-team:code-review` (step 6) remains the backstop. This is the batching win — fewer review dispatches per multi-step slice at bounded quality risk.
+   - **complex**: **Dispatch-capability gate (re-confirm here — issue #1461):** before this review dispatches, re-verify the native agent dispatch tool is present. If it is not, STOP per the Orchestrator constraints above — do not self-apply this checkpoint's checklist inline; report the missing capability and halt rather than marking the step done. Otherwise, review **now, per step** — smaller blast radius per fix. Run the static self-heal pass to completion first — pass, or cap-and-escalate, per `references/static-self-heal.md` — then `dev-team:review-agent spec-compliance-review --internal`, then **the quality lenses the resolver selects for this step's changed files** — `python3 ${ADT_COMPONENT_ROOT}/scripts/select_lenses.py --files <step's changed files>` returns the applicable lenses (see the resolver note after sub-step 6) — dispatched **cheap-first (non-inherit lenses before the inherit-tier `security-review`/`arch-review`)**, with the review-fix loop (up to 5 iterations per `${ADT_COMPONENT_ROOT}/knowledge/three-phase-workflow.md#review-loop`) — including its deterministic-first re-verification triage (`../code-review/SKILL.md` step 6a, #1610): before re-dispatching an agent to confirm a fix, prefer a close via whichever language-appropriate lint/type-check tool(s) applies to this project's own stack (not just Python's `ruff` — ESLint/`tsc` for JS/TS, `pmd` for Java, `dotnet format`/`dotnet build` for C#, etc.) plus the test suite/`grep`, when the fix is mechanical and the claim is deterministically checkable, and escalate to an agent only when semantic judgment is genuinely needed. **Ledger-scoped dispatch (#2167).** Before dispatching those lenses, narrow their file sets and append the dispatch-prompt scope marker — see the shared **Ledger-scoped dispatch (#2167)** rule stated once after sub-step 6 below (applies to both checkpoint fix loops). **Abort check (#2168).** Before dispatching the remaining inherit-tier lenses, run `checkpoint_abort.py`'s abort check — see the shared **Abort check (#2168)** rule stated once after sub-step 6 below (applies to both checkpoint fix loops). Before each review-fix iteration, classify the finding/failure via `${ADT_COMPONENT_ROOT}/knowledge/failure-routing.md` and follow its route (see the TEST-phase note above) — a security-finding class dispatches security-engineer, a reviewer-conflict class routes to human arbitration, `unclassified` stays in the generic loop. Escalate to user if the loop doesn't converge. Then **record the checkpoint outcome** (sub-step 7). For a speculative step, run speculative-build's `## Cleanup` once this checkpoint passes.
+   - If no complexity is specified, default to **standard**.
+   - **UI changes (any complexity)**: After the relevant review passes (per-step for complex, at the slice checkpoint for standard), run browser verification via `dev-team:browse` in automated smoke test mode. Skip with warning if the dev server is not running. See `${ADT_COMPONENT_ROOT}/knowledge/three-phase-workflow.md#phase-3-implement` Stage 3.
+5. **Mark step done** — Use the Edit tool to update the plan file's `## Build Progress` section on disk:
+   - **Do not flip a checkbox on a "should work"/"should be fixed" impression.** The self-verification evidence required in sub-step 3 above (tests, and lint/type-check where the project has them) must be fresh from this session — not recalled from earlier in the conversation, not assumed — before this bullet may fire. This is the same completion-claim bar `quality-gate-pipeline`'s Phase 2 states generally, made mandatory at this specific step-completion moment (#2107).
+   - Change `- [ ] Step N.M: <title>` to `- [x] Step N.M: <title>` for the completed step.
+   - When every step under a slice is `[x]`, that is not the same as the slice being done — check off the parent `- [ ] Slice N: <title>` only after sub-steps 4.9 (runtime verification) and 4.10 (invariants) both pass, if applicable; a slice with no runtime surface and no declared invariants has nothing further to wait on and may be checked off once its steps and review checkpoint(s) are done.
+   - After all slices are `[x]`, change `**Status**: approved` to `**Status**: in-progress`.
+   - **Phase-state handoff.** Rewrite `.codex/memory/build-phase.json` as the `between-steps` record for the next unchecked step (see Phase-state bookkeeping above); delete it instead when this was the plan's last step.
+   - This disk write is the durable commit. If a `/clear` occurs, `dev-team:continue` reads `## Build Progress` to determine the resume point without needing conversation history.
+   - **Clear freeze scope (issue #865).** When every step under the slice is `[x]` and freeze was engaged for it (dispatch bookkeeping above), run `python3 ${ADT_COMPONENT_ROOT}/scripts/build_slice_scope.py clear --hooks-dir <worktree>/.codex/hooks` before starting the next slice. A slice that never engaged freeze has nothing to clear.
+6. **Slice review checkpoint (batched).** **Dispatch-capability gate (re-confirm here — issue #1461):** before this checkpoint dispatches, re-verify the native agent dispatch tool is present. If it is not, STOP per the Orchestrator constraints above — do not self-apply the batched checkpoint's checklist inline; report the missing capability and halt rather than checking off the slice. Otherwise, when every step under the current slice is `[x]` **and** the slice had any deferred `standard` (or unspecified) steps, run **one** review pass over the slice's accumulated changed files: the static self-heal pass first (`references/static-self-heal.md`), then `dev-team:review-agent spec-compliance-review --internal`, then **the quality lenses the resolver selects** — `python3 ${ADT_COMPONENT_ROOT}/scripts/select_lenses.py --files <slice's accumulated changed files>` — dispatched **cheap-first (non-inherit before inherit-tier)**, **plus `refactor-opportunity-review` dispatched by name** (#1976). That lens declares `Scope: on-demand`, so the resolver no longer returns it; this once-per-slice dispatch is its post-GREEN home, and it is the ONLY place `dev-team:build` runs it — do not also dispatch it per behavior at the REFACTOR phase (that would spend more, not less, than the per-diff panel slot it replaced) and do not treat the resolver's silence as "this lens was dropped". Its subject is a slice's accumulated shape — semantic vs. structural duplication across everything the slice touched — which is visible here and not in any single behavior's diff. **Ledger-scoped dispatch (#2167).** Before dispatching, narrow file sets and append the dispatch-prompt scope marker — see the shared rule below (applies to both checkpoint fix loops above). **Abort check (#2168).** Before dispatching the remaining inherit-tier lenses, run `checkpoint_abort.py`'s abort check on the cheap-tier lenses' (from the cheap-first dispatch above) results — see the shared rule below (applies to both checkpoint fix loops above). Either way, apply the same review-fix loop (up to 5 iterations; escalate if it doesn't converge). `trivial`-only and all-`complex` slices have nothing to batch — skip this pass. Then **record the checkpoint outcome** (sub-step 7).
+
+   **Abort check (#2168) — applies to both checkpoint fix loops above (sub-steps 4 and 6).** Once the cheap-tier lenses return, invoke `checkpoint_abort.py` (`python3 ${ADT_COMPONENT_ROOT}/scripts/checkpoint_abort.py --cheap-results-from <cheap-results.json> --lenses <the resolver's full ordered lens list>`) before dispatching the remaining inherit-tier lenses. On `aborted: true`: skip dispatching the deferred inherit-tier lenses this round, run the review-fix loop against the cheap-tier findings only, and once it converges, dispatch the deferred lenses and merge findings into the round's finding set via `python3 ${ADT_COMPONENT_ROOT}/scripts/checkpoint_abort.py --mode merge --from <merge-input.json>` (a file holding `{"existing": [...], "new": [...]}`; `checkpoint_abort.merge_findings(existing, new)`'s CLI form) — the same dedup-by-`(agent, file, line, severity, message)` function Step 1.1 already proved order-independent. **`existing` here is the cheap-tier findings STILL OUTSTANDING after the fix loop converged (whatever the fix loop's own re-classification left as unresolved — typically none, if the fix loop actually fixed the triggering finding), never the original pre-fix-loop cheap-tier result set.** The triggering finding is `error`/`high` by construction (`checkpoint_abort.py`'s `QUALIFYING_SEVERITY`/`QUALIFYING_CONFIDENCE`), so passing the unfixed original set as `existing` would keep it in the merged set regardless of the fix loop's outcome, and `--mode outcome` below would then report `blocked` on every aborted round no matter what the deferred lenses found (backstop review, #2168) — the fix loop's own result is what `existing` must reflect. `new` is the deferred lenses' findings, dispatched fresh at the fix loop's final content. This checkpoint's report must name every deferred lens and the triggering finding (`checkpoint_abort.py`'s `deferredLenses`/`triggeringFinding`/`triggeringAgent`). The round's pass/blocked outcome always comes from calling `python3 ${ADT_COMPONENT_ROOT}/scripts/checkpoint_abort.py --mode outcome --from <outcome-input.json>` (a file holding `{"aborted": ..., "redispatched": ..., "findings": [the merged set above]}`; `compute_round_outcome(aborted, redispatched, findings)`'s CLI form) — never independently reimplemented — so a round that aborted and never re-dispatched its deferred lenses cannot report a pass. On `aborted: false`, dispatch every inherit-tier lens normally.
+
+   **Finding log (#2211).** After each lens returns at a checkpoint, record every finding (fail-open; never blocks the phase): `python3 "${ADT_COMPONENT_ROOT}/scripts/review_findings_log.py" append --lens <lens> --category <finding category> --severity <severity> --iteration <fix-loop iteration> [--fixed]` (`--fixed` once a later iteration clears it). `review_findings_log.py report` ranks `(lens, category)` by frequency and first-pass-fix rate — the input for promoting or pruning authoring-checklist bullets.
+
+   **Ledger-scoped dispatch (#2167) — applies to both checkpoint fix loops above (sub-steps 4 and 6).** Two additions, both needed together — the first is what makes the second possible:
+
+   1. **Scope marker.** Append the same structured, single-line marker `../code-review/SKILL.md` step 4 documents to every checkpoint dispatch prompt here — `Files in scope for this review: <path>, <path>, ...` (the literal `hooks/lib/review_verdicts.SCOPE_MARKER_PREFIX`), listing exactly the files passed to that dispatch. Without this, `hooks/review_verdict_recorder.py` (the `SubagentStop` hook that writes `.codex/metrics/review-verdicts.jsonl`) has no scope to parse for a checkpoint dispatch and records nothing for it — today's actual gap: only `dev-team:code-review`'s own step 4 emits this marker, so a lens sub-step 4/6 clears never gets a ledger row at all, and Step 6's backstop has nothing to skip against no matter how many checkpoints already reviewed the same content.
+   2. **Consult before dispatch.** Before dispatching the resolver-selected lenses (the cheap-first list `select_lenses.py` returned above), narrow them against the ledger:
+      ```bash
+      python3 "${ADT_COMPONENT_ROOT}/scripts/verdict_scope.py" --root <worktree> --lens-files '<JSON: {"<lens>": [<this checkpoint's changed files>], ...} for every lens the resolver returned>'
+      ```
+      Dispatch each lens only against `toDispatch[<lens>]`; a lens named in `fullySkippedLenses` is dropped from this checkpoint's dispatch entirely (nothing left to review, so no fix-loop iteration for it either). Name every ledger-skipped `(lens, file)` pair — and its matched row — in this checkpoint's own report, the same "report loudly, never silently" rule `../code-review/SKILL.md` states for its own copy of this mechanism; that file's copy also states the exhaustive fail-closed list (`verdict_scope.py`'s own module docstring), not repeated here to avoid two independently-drifting copies.
+
+   **Why this closes the Step 6 backstop gap, with no Step-6-specific code.** Step 6 runs `dev-team:code-review --internal`, which performs this exact same consult (`../code-review/SKILL.md` step 4's own "Ledger-scoped dispatch" bullet) against whatever `.codex/metrics/review-verdicts.jsonl` rows already exist. Once sub-steps 4/6 above are writing rows too (via the scope marker addition), a file/lens pair a checkpoint already cleared already has a `pass` row by the time the backstop's own consult runs — so a slice whose steps were all reviewed at sub-step 4 has nothing left for the backstop to re-review, without the backstop needing to know anything about checkpoints at all. `--backstop-review=skip` is unaffected either way — it still suppresses the whole Step 6 dispatch, ledger-scoped or not.
+
+   **Verification-mode re-dispatch (#1628) — applies to both checkpoint fix loops above (sub-steps 4 and 6).** When a checkpoint re-dispatches an agent to CONFIRM a fix (rather than to discover new problems), send the narrowed verification payload — the finding, the fix diff hunks ± ~20 lines, and the agent's lens definition, never the full file set — with the mandatory `insufficient-context` escape, and resolve the agent's verification tier with `python3 "$ADT_COMPONENT_ROOT/scripts/verify_tier.py" --agent <name>`. The payload contract, the escape's escalation path, and the declared-never-inferred tier-down rule are stated once in [`../../knowledge/verification-mode.md`](../../../../assets/plugins/dev-team/knowledge/verification-mode.md) and are not restated here.
+
+   **Round-ledger termination rules (#1625) — applies to both checkpoint fix loops above (sub-steps 4 and 6).** The 5-iteration cap is a backstop, not a churn control: it counts passes, not finding *identity*, so a loop that keeps re-finding residue from its own fixes looks identical to one making progress. Classify each checkpoint round with the shared helper and honor its verdict:
+
+   ```bash
+   # RUN_ID scopes the ledger to THIS checkpoint. Each checkpoint is its own
+   # run — without it, one step's signatures would suppress the next step's
+   # genuinely-new findings as "carried".
+   python3 "$ADT_COMPONENT_ROOT/skills/code-review/scripts/finding_signature.py" \
+     --round <N> --findings <this-round's-findings.json> \
+     --run-id "<plan>-slice<S>-step<N.M>" \
+     --state .codex/memory/review-round-state.json
+   ```
+
+   The script resets the ledger on round 1, on a `--run-id` mismatch, and on
+   a state file older than 24h — see [`../code-review/SKILL.md`](../code-review.md) step 6a's ledger-lifecycle table. Pass a `--run-id` that is unique per checkpoint; the step/slice identity above is sufficient.
+
+   **Architectural-impact gate.** The resolver's `lenses` list is narrowed
+   further for structural lenses. Pipe the checkpoint's diff into the script
+   and drop any agent in its `skipLenses`:
+
+   ```bash
+   git -c diff.relative=false diff --no-color <base> | python3 "$ADT_COMPONENT_ROOT/skills/code-review/scripts/change_impact.py" --files <changed files>
+   ```
+
+   A step whose diff changes no import,
+   adds/moves/deletes no file, edits no manifest or infra file, and changes
+   no public symbol has moved no boundary for `arch-review` to evaluate. The
+   gate is fail-safe — anything it cannot classify keeps every lens. Contract
+   and rationale: `../code-review/SKILL.md` step 3.
+
+   The three rules — hard round cap at 4, severity floor from round 2 (only `error`/`warning` at `high`/`medium` confidence justifies another round; suggestion-tier findings are logged, never chased), and loop-until-dry — are stated once in [`../code-review/SKILL.md`](../code-review.md) step 6a and implemented once in that script. They are not restated here: this is the same contract, same implementation, reached from a different caller. A `round-cap` verdict escalates to the user with the ledger attached, exactly like a non-converging loop.
+
+   **Resolver note (`select_lenses.py`, #1516).** The resolver reads each review agent's `Scope:` declaration and returns only the lenses whose domain matches the changed files, so a backend-only diff does not dispatch frontend/UI lenses (a11y, js-fp, component-architecture, svelte) that would only no-op — while the `Scope: always` lenses (correctness, security, structure, spec-compliance, domain, arch, …) run on every checkpoint — with one exception (#1923): `correctness-review` additionally drops out when every changed file is non-executable (docs/config/assets/lockfiles, never functional Claude-config markdown), since it self-skips that diff shape per its own `## Skip` clause anyway; the resolver removes it from `lenses` before dispatch rather than paying for that self-reported skip, and records the drop as a `skipped-non-executable:correctness-review` entry in `warnings`. No other `Scope: always` lens is affected by this. It prints `{"lenses":[...cheap-first...],"warnings":[...]}`; dispatch the `lenses` in order and surface `warnings` in the checkpoint's own findings/telemetry the same way `dev-team:code-review` does (see `../code-review/SKILL.md`'s resolver-eligibility section for the full warning-shape list). The final `dev-team:code-review` (step 6) remains the backstop and applies its own selection independently. **Scope note (#2168):** `dev-team:code-review` step 4's parallel bounded-wave dispatch (`dispatch_waves.py`) computes and fires whole waves sized only by `maxParallel`, with no cheap-tier/inherit-tier ordering boundary within a wave, so this `checkpoint_abort.py` abort-on-cheap-blocker optimization is **not** ported there — it is scoped to `dev-team:build`'s own checkpoints (sub-steps 4 and 6) only.
+7. **Record review value (#348).** For **each** checkpoint that runs (per-step `complex` in sub-step 4, and per-slice in sub-step 6), check `~/.codex/telemetry.json` consent first — if consent is not enabled, skip this step entirely (no file is written). When consent is enabled, append one JSON line to `.codex/metrics/review-value.jsonl` capturing whether review actually changed anything — counts and outcomes only, never code or file content (consistent with the cost meter's privacy boundary). Schema in `performance-metrics`:
+
+   ```json
+   {"timestamp":"<ISO8601>","plan":"<plan-file>","slice":"<N>","step":"<N.M or all>","checkpoint":"step|slice|backstop","complexity":"standard|complex","source":"build-checkpoint|build-backstop","diff_shape":"test-only|mixed","agents_run":["spec-compliance-review","..."],"issues_found":0,"severity_breakdown":{"errors":0,"warnings":0,"suggestions":0},"issues_fixed":0,"fix_iterations":0,"outcome":"no-op|fixed|escalated|skipped"}
+   ```
+
+   Step 6's backstop row (#1962) uses this same schema with
+   `source: "build-backstop"` and `checkpoint: "backstop"`; `outcome:
+   "skipped"` is reserved for a backstop suppressed by
+   `--backstop-review=skip` and never appears on a checkpoint row.
+
+   **`diff_shape` (#1964)** records the *shape* of the diff this checkpoint
+   reviewed, so per-lens outcomes can be split by it. Do not eyeball the file
+   list — read it from the same deterministic helper the gates use:
+
+   ```bash
+   python3 "$ADT_COMPONENT_ROOT/skills/code-review/scripts/change_shape.py" --files <this checkpoint's changed files>
+   ```
+
+   Its `isTestOnly` field decides the value: `true` → `"test-only"`, `false`
+   → `"mixed"`. The helper is include-biased (any file not *provably* a test
+   makes the answer `false`), so `test-only` is never over-claimed. This is
+   the measurement that decides whether any lens may eventually be gated out
+   of a test-only diff — it gates nothing today.
+
+   `outcome` is `no-op` when the checkpoint passed clean (found nothing), `fixed` when it found and auto-fixed actionable issues, `escalated` when the loop didn't converge. `severity_breakdown` splits `issues_found` by severity (`errors`/`warnings`/`suggestions`, the same enum as `dev-team:code-review`), so `dev-team:harness-audit` Step 3 can flag a lens producing mostly minor findings — the three counts must sum to `issues_found` (#1256). This is the sensor that tells a build where review caught a real defect from one where every loop passed no-op — it turns the pipeline's "value untested" into "value measured" and feeds the plan/step tiering decisions. Disable with `DEV_TEAM_REVIEW_VALUE=off`.
+
+### 4.9. Verify runtime behavior before the slice is done (issue #727)
+
+A "done" step that only passed its own tests is not the same as a feature that works — a red suite catches structural regressions, not "it fails the first time someone actually runs it." Once a slice's steps are all `[x]` (sub-step 5) and its review checkpoint(s) have run (sub-steps 4/6), decide whether the slice has a runtime surface to exercise **before the slice may be marked `[x]` complete**:
+
+1. **Classify the slice's changed files**, per `knowledge/test-file-indicators.md`. If every changed file is a test file, or the rest are docs/config only (no source or runtime file changed), there is nothing to exercise at runtime — record `outcome: "skipped"` with a `reason` (below) and continue.
+2. **Otherwise, exercise the change end-to-end** using the project's own test/verification tooling — its test runner, checker scripts, or a direct invocation of the changed entry point (CLI command, API call, script run) — scoped to the slice's changed runtime files, before the slice's checkbox is flipped to `[x]`. This is a pattern, not a named command: there is no `/verify` skill shipped by this plugin, so pick whatever the project already uses to run/exercise the affected surface for real (e.g. its integration test suite, a smoke-test script, or manually invoking the changed function/endpoint/command). This generalizes the UI-only `dev-team:browse` smoke test (sub-step 4's UI bullet) into a universal completion criterion: APIs, CLIs, bots, and background jobs get the same "did this actually run" check UI changes already get.
+3. **Not bypassable by `--yes`, `explicit scoped user approval`, or no-TTY.** Contrast with the approval gates in Steps 2–3: those bypass a human judgment call when no human is present. This gate needs no human judgment — the agent runs the verification itself — so non-interactive mode never skips it. There is no override flag for this step.
+4. **A failed verification run is a failing test.** Per Step 5's "Quality ownership" language: do not mark the slice `[x]` or the plan `implemented`. Enter [Systematic Debugging](../systematic-debugging.md), find the root cause, fix it, and re-run the verification before proceeding — never silently override.
+5. **Record the outcome.** Append exactly one JSON line per slice with a runtime surface to `.codex/metrics/verify-log.jsonl`, schema modeled on `.codex/metrics/review-value.jsonl` (sub-step 7):
+
+   ```json
+   {"timestamp":"<ISO8601>","plan":"<plan-file>","slice":"<N>","branch":"<branch>","files":["<changed runtime file>","..."],"outcome":"ran|skipped|failed-then-fixed","reason":"<set when outcome is skipped>"}
+   ```
+
+   `outcome` is `ran` (the verification ran and passed), `skipped` (no runtime surface in the diff — `reason` states why, e.g. `"tests-only"` or `"docs-only"`), or `failed-then-fixed` (the verification failed at least once before the fix landed). `python3 ${ADT_COMPONENT_ROOT}/scripts/progress_guardian.py --pre-pr` reads this log: a branch with runtime-surface changes and no matching entry fails the pre-PR gate the same way an incomplete step or a missing commit does.
+
+### 4.10. Run slice invariants (issue #865)
+
+When the slice declares `**Invariants:**`, run them **after** the slice's own suite is green (sub-step 5) and its review checkpoint(s) have run (sub-steps 4/6) — invariants check what must stay green *beyond* the slice's new acceptance tests, so they gate on top of everything else, not instead of it:
+
+```bash
+python3 "${ADT_COMPONENT_ROOT}/scripts/run_invariants.py" --plan <plan-file> --slice <id> --repo <worktree>
+```
+
+A non-zero exit **fails the slice gate exactly like a red test** — fix it or escalate (Escalation section below), never step over it, and never flip the slice checkbox to `[x]` until it's green. A slice with no `Invariants` line runs its gate unchanged (the script itself no-ops with "No invariants declared" — nothing to enforce). Invariant commands run as-is from the repo root; the plan author owns their portability, same trust model as the plan's own test commands.
+
+### 5. Run full test suite
+
+After all steps are complete, delete `.codex/memory/build-phase.json` if a `between-steps` record remains, then run the full test suite. Paste the output as final verification evidence.
+
+**Quality ownership — the whole suite must be green, not just this branch's tests.** A failing test is a failing test regardless of whether this change caused it: a red suite blocks `dev-team:pr` even when the failure pre-dates the branch. Do not wave a failure past as "pre-existing / unrelated." Either fix it (enter [Systematic Debugging](../systematic-debugging.md) for the root cause), or — if it is genuinely out of scope — explicitly surface and triage it (`dev-team:triage` a record or quarantine it with a reason) and report the suite as **not green**. Never proceed to `dev-team:pr` on red by attributing the failure to someone else's change.
+
+### 6. Run code review
+
+Run `dev-team:code-review --internal` against all files modified during the build —
+deliberately not `--json`, to keep the review-fix loop running per
+`dev-team:code-review`'s own step-6 exception (b).
+
+**Record the backstop's value (#1962).** This pass is the build's most
+duplicated review layer — every file it reviews was already seen by an inline
+checkpoint (sub-steps 4/6) — but until now nothing measured whether it earned
+its cost, because `review-value.jsonl` recorded only checkpoint rows. Subject
+to the same `~/.codex/telemetry.json` consent check and `DEV_TEAM_REVIEW_VALUE`
+kill switch as sub-step 7, append one row for this pass using the identical
+schema, with `source: "build-backstop"`, `checkpoint: "backstop"`, and
+`step: "all"`. That row is what turns "is the backstop redundant?" from an
+argument into a measurement.
+
+**`--backstop-review=skip` suppresses this step (#1962).** When the flag is
+set: do not dispatch the panel, print the audit line from Parse Arguments
+naming the enclosing reviewer, and append a row with `outcome: "skipped"` so
+the suppression is visible in the same stream as the runs it replaces — never
+a silent absence. Proceed to Step 7. The flag reaches only this step; a build
+that skips the backstop still cannot reach `dev-team:pr` on red (Step 5) or on an
+unresolved escalation.
+
+**The flag is a caller's assertion, not a shortcut this skill may take on its
+own initiative.** `dev-team:build` never infers it — an orchestrator passes it, and
+only when its own review pass covers a superset of this build's diff.

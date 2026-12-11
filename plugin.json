@@ -1,0 +1,16 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "description": "Reusable Codex engineering, security assessment and authoring workflows with optional native gates.",
+  "extensions": {
+    "com.openai": {
+      "hooks": "./hooks/hooks.json",
+      "interface": {
+        "displayName": "Agentic Dev Team",
+        "shortDescription": "Agentic engineering workflows"
+      }
+    }
+  },
+  "license": "MIT",
+  "name": "agentic-dev-team",
+  "version": "0.8.3"
+}

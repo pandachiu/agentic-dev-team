@@ -1,0 +1,3 @@
+# Preserve the imported release bytes, including fixture line endings.
+# Git still records the original executable flag independently of content.
+* -text

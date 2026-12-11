@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agentic Dev Team"
+  short_description: "Engineering workflows, security and authoring tools"
+  default_prompt: "Use $agentic-dev-team to select and run the appropriate engineering workflow for this task, with evidence and clear capability limits."

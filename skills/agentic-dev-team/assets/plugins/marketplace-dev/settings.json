@@ -1,0 +1,6 @@
+{
+  "codex_port": {
+    "permissions": "inherited from the host; no permission grants in this asset",
+    "hooks": "configured by the outer native plugin, not this component file"
+  }
+}
