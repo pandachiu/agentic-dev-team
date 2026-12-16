@@ -4,6 +4,7 @@ Release history for the Codex port of Agentic Dev Team. See [README](README.md) 
 
 ## Unreleased
 
+- Clarified maintenance and support ownership of the independent Codex adaptation while preserving the original MIT copyright notices and upstream provenance.
 - Reorganised the README into a practical quick-start and reference guide; moved release history here and refreshed the documentation checksums. No runtime or manifest version changes.
 
 ## 0.8.3

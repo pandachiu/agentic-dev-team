@@ -2,7 +2,7 @@
 
 Reusable engineering workflows for ChatGPT and Codex. Plan, implement, test and independently review changes with risk-based assurance and evidence-bound local gates.
 
-This is the Codex port of the upstream Agentic Dev Team. It includes 120 mapped workflows, 63 specialist role definitions, native CLI helpers, and optional local hooks. The coordinator tracks engineering state and checks; Codex performs the engineering work and dispatches real agents.
+This is an independently maintained Codex port of the upstream Agentic Dev Team. It includes 120 mapped workflows, 63 specialist role definitions, native CLI helpers, and optional local hooks. The coordinator tracks engineering state and checks; Codex performs the engineering work and dispatches real agents.
 
 **Current published baseline:** [v0.8.3](https://github.com/pandachiu/agentic-dev-team/tree/v0.8.3) · [Changelog](CHANGELOG.md) · [Workflow catalogue](skills/agentic-dev-team/references/catalogue.md)
 
@@ -144,4 +144,6 @@ No automatic push, PR creation, merge, image publication or deployment is provid
 
 ## Licence and attribution
 
-MIT. Based on [bdfinst/agentic-dev-team](https://github.com/bdfinst/agentic-dev-team) at commit `b60821654a4396b0dc927706d82fde2eebbcb2c4`. See [LICENSE](LICENSE) and the bundled upstream notices and provenance.
+**Maintainer and support:** [pandachiu/agentic-dev-team](https://github.com/pandachiu/agentic-dev-team). Report issues with this Codex adaptation in the [current repository's issue tracker](https://github.com/pandachiu/agentic-dev-team/issues).
+
+**Licence:** MIT. The original upstream copyright and permission notices are retained in [LICENSE](LICENSE) and the [bundled skill licence](skills/agentic-dev-team/LICENSE). This independent adaptation is based on [bdfinst/agentic-dev-team](https://github.com/bdfinst/agentic-dev-team) at commit `b60821654a4396b0dc927706d82fde2eebbcb2c4`. Upstream author details and source links in retained assets identify their original provenance, not the maintainer of this adaptation. See [provenance](skills/agentic-dev-team/references/provenance.md).
